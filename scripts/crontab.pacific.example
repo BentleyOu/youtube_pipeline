@@ -1,0 +1,34 @@
+# Pacific daily Short — copy lines into `crontab -e` (adjust paths if your repo is elsewhere).
+#
+# Autonomous / full-time away: use an always-on VM (see docs/VM_DAILY_SHORT.md); a sleeping Mac misses cron.
+# Upload stays private until you publish: --privacy private → Studio or scripts/youtube_set_privacy.py … public
+#
+# On a Linux VM, use your install path (e.g. /opt/pipeline) instead of ~/Documents/... — see docs/VM_DAILY_SHORT.md
+# Uses America/Los_Angeles so DST is handled automatically.
+#
+# Strategy A — two steps (topic ~11:15, render+upload ~11:30 so video is ready before noon):
+#   (Topic step advances FRED/RSS state; publish reads queue for Pacific "today".)
+#
+TZ=America/Los_Angeles
+15 11 * * * cd /Users/bentleyou/Documents/pipeline && .venv/bin/python scripts/daily_pacific_publish.py --signals-only --allow-stale-fred >>/tmp/daily_short.log 2>&1
+# Burned-in captions need ffmpeg with libass: set FFMPEG in pipeline/.env (see .env.example; macOS: brew install ffmpeg-full).
+30 11 * * * cd /Users/bentleyou/Documents/pipeline && .venv/bin/python scripts/daily_pacific_publish.py --publish-only --upload --privacy private >>/tmp/daily_short.log 2>&1
+#
+# Strategy B — single chain once per day (e.g. 11:25; finishes closer to noon depending on run time):
+#
+# TZ=America/Los_Angeles
+# 25 11 * * * cd /Users/bentleyou/Documents/pipeline && .venv/bin/python scripts/daily_pacific_publish.py --upload --privacy private >>/tmp/daily_short.log 2>&1
+#
+# Sparse FRED days: add --allow-stale-fred to the signals line or the combined command.
+#
+# Example with stale FRED on the morning pick only:
+#
+# TZ=America/Los_Angeles
+# 15 11 * * * cd /Users/bentleyou/Documents/pipeline && .venv/bin/python scripts/daily_pacific_publish.py --signals-only --allow-stale-fred >>/tmp/daily_short.log 2>&1
+# 30 11 * * * cd /Users/bentleyou/Documents/pipeline && .venv/bin/python scripts/daily_pacific_publish.py --publish-only --upload --privacy private >>/tmp/daily_short.log 2>&1
+#
+# Strategy C — evergreen backlog only (no RSS/FRED/signals; see docs/EVERGREEN_QUEUE.md):
+#   Renders the next queue topic(s) with no final.mp4 yet; ``date`` = earliest Pacific run day.
+#
+# TZ=America/Los_Angeles
+# 30 11 * * * cd /Users/bentleyou/Documents/pipeline && .venv/bin/python scripts/daily_backlog_publish.py --upload --privacy private >>/tmp/daily_short.log 2>&1

@@ -1,0 +1,14 @@
+{
+  "title": "The Wash Sale Rule Costs Retail Investors Thousands Unknowingly",
+  "category": "finance",
+  "youtube_channel_label": "Finance pipeline",
+  "video_source": "pexels",
+  "stock_library_auto": true,
+  "youtube_token_file": "",
+  "elevenlabs_voice_id": "",
+  "notes": "Many investors accidentally trigger the wash sale rule when trying to harvest losses, disallowing their tax deductions. Explain how buying the same or substantially identical security within 30 days before or after a sale creates this penalty. Focus on timing strategies and alternative investments to avoid this costly mistake while still maintaining portfolio allocation.",
+  "script_target_words": 75,
+  "script_cta_style": "standard",
+  "script_hook_style": "bold_claim",
+  "script_optimize": false
+}

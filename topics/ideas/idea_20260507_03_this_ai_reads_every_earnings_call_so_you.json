@@ -1,0 +1,14 @@
+{
+  "title": "This AI Reads Every Earnings Call So You Don't Have To",
+  "category": "finance",
+  "youtube_channel_label": "Finance pipeline",
+  "video_source": "pexels",
+  "stock_library_auto": true,
+  "youtube_token_file": "",
+  "elevenlabs_voice_id": "",
+  "notes": "Start with the time-saving hook for busy investors. Demonstrate how AI tools like AlphaSense or earnings call summarizers extract key insights from corporate communications in seconds. Show how this levels the playing field between retail and institutional investors. Present as educational tool for research efficiency, not stock picking advice.",
+  "script_target_words": 75,
+  "script_cta_style": "standard",
+  "script_hook_style": "bold_claim",
+  "script_optimize": false
+}

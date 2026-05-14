@@ -1,0 +1,11 @@
+.env
+client_secret*.json
+token.json
+token_*.json
+scripts/tokens/*.json
+output/
+data/
+stock_library/*.mp4
+.venv/
+__pycache__/
+*.pyc

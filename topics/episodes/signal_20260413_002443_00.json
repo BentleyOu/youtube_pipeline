@@ -1,0 +1,14 @@
+{
+  "title": "US Unemployment Hits 4.3% - What This Really Means for Your Job Market",
+  "category": "finance",
+  "youtube_channel_label": "Finance pipeline",
+  "video_source": "pexels",
+  "stock_library_auto": true,
+  "youtube_token_file": "",
+  "elevenlabs_voice_id": "",
+  "notes": "The latest jobs data shows unemployment at 4.3% - but what does this number actually tell us about the economy? We'll break down why this specific rate matters for job seekers, wage growth, and Fed policy decisions in under 60 seconds.\n\nEditor note: Employment data has immediate personal relevance and drives scroll-stopping curiosity about job market conditions\n\n**Signal (FRED)** series `UNRATE` observation **2026-03-01** = **4.3**.\nhttps://fred.stlouisfed.org/series/UNRATE\n\nViral Shorts arc \u2014 \u201ceverything you know is wrong\u201d (works for ANY topic in the title): hook by disrupting a common belief, not by soft setup. Tone: confident, clear, educational; no personalized advice; no telling viewers to buy/sell specific securities. Stay legally safe: general education and typical comparisons only.\n\nForce this pacing inside one continuous full_script (~60s spoken): (1) 0:00\u20130:05 PATTERN INTERRUPT \u2014 one shocking counter-intuitive line that contradicts what \u2018everyone knows\u2019 about THIS topic; imply a simple visual the editor could show (you may name it in one short phrase). (2) 0:05\u20130:15 THE CONFLICT \u2014 name the hidden tension (what people think vs what is actually happening) in plain language. (3) 0:15\u20130:45 THE INSIGHT / \u2018MATH OR MECHANISM\u2019 \u2014 one tight comparison, analogy, or simplified numbers that make the reframe obvious; if you use a formula, do NOT use LaTeX; say it in spoken English or describe it in words (voiceover must read naturally). (4) 0:45\u20130:55 THE ACTION \u2014 one concrete mental model or habit viewers can adopt (still non-personalized). (5) 0:55\u20130:60 THE LOOP \u2014 FOMO or identity (\u2018don\u2019t be like most people\u2019) + soft follow CTA that matches script_cta_style.\n\nOutput: hook/context/key_insight/cta must align with full_script; no fluff; assume a smart viewer who was about to scroll past.",
+  "script_target_words": 145,
+  "script_cta_style": "standard",
+  "script_hook_style": "bold_claim",
+  "script_optimize": false
+}

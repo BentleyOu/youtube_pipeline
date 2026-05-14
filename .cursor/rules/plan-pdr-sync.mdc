@@ -1,0 +1,28 @@
+---
+description: Keep PLAN.md (PDR) updated when pipeline requirements or shipped work changes (use when workspace root is pipeline/)
+globs: "**/*"
+alwaysApply: true
+---
+
+# PLAN.md is the pipeline PDR
+
+The canonical product/design record for the **YouTube Shorts pipeline** is **`PLAN.md`** (at repo root when this folder is the project).
+
+## When to update it
+
+In the **same change** as the work (same commit when possible):
+
+- New or retired **functional** / **non-functional** requirements — edit **§3** and **§4** tables (FR-*, NFR-*), add rows, set **Status**.
+- Something moves from backlog to shipped — check items in **§5 Completed**, update **§6 To-do**, sync FR/NFR status to **Done**.
+- **Scope / phases** — **§1–§2**, **§7 Out of scope**, and affected FR rows.
+- Operator decisions (retention, topic convention) — **§6.1** and a line in **§10 Change log**; bump **Version** / **Last updated** at the top.
+
+## When you can skip
+
+- Internal refactors with **no** behavior or operator workflow change.
+- Typos outside PLAN.md only.
+
+## How to update
+
+- Prefer **small edits** to the relevant section; do not duplicate long README-style prose.
+- Bump **Version** and **Last updated** when the PDR meaningfully changes.

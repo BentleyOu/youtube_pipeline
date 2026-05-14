@@ -1,0 +1,14 @@
+{
+  "title": "Traditional 401k vs Roth 401k: Which One Actually Wins?",
+  "category": "finance",
+  "youtube_channel_label": "Finance pipeline",
+  "video_source": "pexels",
+  "stock_library_auto": true,
+  "youtube_token_file": "",
+  "elevenlabs_voice_id": "",
+  "notes": "Viral Shorts arc - 'everything you know is wrong' (works for ANY topic in the title): hook by disrupting a common belief, not by soft setup. Tone: confident, clear, educational; no personalized advice; no telling viewers to buy/sell specific securities. Stay legally safe: general education and typical comparisons only.\n\nTopic: Traditional 401k vs Roth 401k — most people default to whatever HR selected without understanding the tax math. The real insight: it's not about which is better in the abstract, it's about your tax bracket NOW vs your tax bracket in RETIREMENT. Most young earners are unknowingly choosing the wrong one and leaving tens of thousands on the table.\n\nForce this pacing inside one continuous full_script (~60s spoken): (1) 0:00-0:05 PATTERN INTERRUPT -- one shocking counter-intuitive line that contradicts what 'everyone knows' about THIS topic; imply a simple visual the editor could show. (2) 0:05-0:20 THE CONFLICT -- name the hidden tension (what people think vs what is actually happening) in plain language; END this section on a question or tension, not a statement, to pull the viewer forward. (3) 0:20-0:25 MID-HOOK -- one re-engagement line that opens a NEW curiosity gap or raises stakes (e.g. 'But here is what nobody tells you...', 'And this is where it gets interesting...'); never summarize what was just said. (4) 0:25-0:45 THE INSIGHT / 'MATH OR MECHANISM' -- lead with the surprising number or reveal FIRST, then explain; use the core difference: Traditional = tax break now, pay taxes later on withdrawals; Roth = pay taxes now, withdrawals are completely tax-free. Include a concrete simplified comparison: e.g. someone in 22% bracket now who expects to be in 24%+ in retirement — Roth wins. Someone at peak earning years expecting lower retirement income — Traditional wins. One tight analogy: paying taxes on the seed vs paying taxes on the harvest. (5) 0:45-0:55 THE ACTION -- one concrete mental model: if you're early career or in a low tax bracket, Roth; if you're at peak earnings, Traditional. Still non-personalized. (6) 0:55-0:60 THE LOOP -- FOMO or identity ('most people never do this math') + soft follow CTA.\n\nOutput: hook/context/mid_hook/key_insight/cta must align with full_script; no fluff; assume a smart viewer who was about to scroll past.",
+  "script_target_words": 150,
+  "script_cta_style": "standard",
+  "script_hook_style": "bold_claim",
+  "script_optimize": true
+}

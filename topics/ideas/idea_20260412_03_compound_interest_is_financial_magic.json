@@ -1,0 +1,14 @@
+{
+  "title": "Compound Interest is Financial Magic",
+  "category": "finance",
+  "youtube_channel_label": "Finance pipeline",
+  "video_source": "pexels",
+  "stock_library_auto": true,
+  "youtube_token_file": "",
+  "elevenlabs_voice_id": "",
+  "notes": "Open with the surprising power of time and small amounts. Use a simple example showing how modest regular contributions grow exponentially over decades. Explain why starting early matters more than starting big. Keep math accessible and focus on the educational concept.",
+  "script_target_words": 145,
+  "script_cta_style": "standard",
+  "script_hook_style": "bold_claim",
+  "script_optimize": false
+}

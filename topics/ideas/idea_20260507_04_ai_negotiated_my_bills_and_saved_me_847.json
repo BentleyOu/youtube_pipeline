@@ -1,0 +1,14 @@
+{
+  "title": "AI Negotiated My Bills and Saved Me $847 This Year",
+  "category": "finance",
+  "youtube_channel_label": "Finance pipeline",
+  "video_source": "pexels",
+  "stock_library_auto": true,
+  "youtube_token_file": "",
+  "elevenlabs_voice_id": "",
+  "notes": "Hook with the specific savings amount, then reveal how AI-powered services like BillShark or Cushion automatically negotiate lower rates on cable, phone, and insurance bills. Explain the process of how these tools analyze your bills and contact providers on your behalf. Frame as automation strategy, not guaranteed results.",
+  "script_target_words": 75,
+  "script_cta_style": "standard",
+  "script_hook_style": "bold_claim",
+  "script_optimize": false
+}

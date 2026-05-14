@@ -1,0 +1,14 @@
+{
+  "title": "Tax Loss Harvesting Explained in 60 Seconds",
+  "category": "finance",
+  "youtube_channel_label": "Finance pipeline",
+  "video_source": "pexels",
+  "stock_library_auto": true,
+  "youtube_token_file": "",
+  "elevenlabs_voice_id": "",
+  "notes": "Break down how selling losing investments can offset gains and reduce tax bills. Explain the wash sale rule that prevents buying back the same stock within 30 days. Keep it educational and emphasize this strategy works best with professional guidance.",
+  "script_target_words": 145,
+  "script_cta_style": "standard",
+  "script_hook_style": "bold_claim",
+  "script_optimize": false
+}

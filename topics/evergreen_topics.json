@@ -1,0 +1,79 @@
+{
+  "topics": [
+    {
+      "id": "eg_rates_real_01",
+      "title": "Why bond prices move opposite to yields (in 60 seconds)",
+      "summary": "Explain the mechanical inverse relationship; use a simple price/yield intuition; no trade advice."
+    },
+    {
+      "id": "eg_fx_02",
+      "title": "What a weaker dollar actually changes for regular people",
+      "summary": "Imports, travel, earnings translation—concrete baskets, not politics."
+    },
+    {
+      "id": "eg_inflation_03",
+      "title": "Headline CPI vs core: why economists argue about the same number",
+      "summary": "Food/energy volatility vs sticky services; why both matter for policy narrative."
+    },
+    {
+      "id": "eg_credit_04",
+      "title": "Credit spreads 101: when markets price fear without panic headlines",
+      "summary": "Risk premium intuition; high-yield vs investment-grade; educational framing."
+    },
+    {
+      "id": "eg_geopol_05",
+      "title": "How sanctions ripple through commodity markets (conceptual map)",
+      "summary": "Supply chains, substitutes, inventories; stay factual, no hot takes on active conflicts."
+    },
+    {
+      "id": "eg_trade_06",
+      "title": "Tariffs: who really pays—importer, producer, or consumer?",
+      "summary": "Incidence intuition with a simple numeric toy example; neutral policy tone."
+    },
+    {
+      "id": "eg_labor_07",
+      "title": "Unemployment rate vs job openings: two clocks telling one story",
+      "summary": "Lagging vs leading; what mismatch suggests about tightness—no doom framing."
+    },
+    {
+      "id": "eg_housing_08",
+      "title": "Mortgage rates vs home prices: the tension first-time buyers feel",
+      "summary": "Affordability mechanics; regional variation caveat; educational only."
+    },
+    {
+      "id": "eg_banks_09",
+      "title": "Bank capital ratios in plain English: what 'well capitalized' means",
+      "summary": "Cushion vs losses; simple balance-sheet metaphor; no bank stock picks."
+    },
+    {
+      "id": "eg_energy_10",
+      "title": "Why oil shocks hit inflation with a delay",
+      "summary": "Pass-through to transport and goods; lag structure; stay macro, not trade ideas."
+    },
+    {
+      "id": "eg_em_11",
+      "title": "Emerging-market debt: why FX matters as much as interest rates",
+      "summary": "Original sin intuition simplified; sovereign risk education; no country pile-on."
+    },
+    {
+      "id": "eg_fiscal_12",
+      "title": "Deficits, debt, and interest expense: the feedback loop people miss",
+      "summary": "Stock vs flow; rate × debt intuition; neutral, non-partisan framing."
+    },
+    {
+      "id": "eg_tech_13",
+      "title": "Why 'AI stocks' narratives often confuse revenue with option value",
+      "summary": "Capex cycle vs consumer surplus; disciplined skepticism without naming tickers."
+    },
+    {
+      "id": "eg_climate_fin_14",
+      "title": "Green bonds vs carbon markets: two different ways capital prices climate risk",
+      "summary": "Definitions and use-cases; no ESG virtue signaling."
+    },
+    {
+      "id": "eg_pension_15",
+      "title": "Pension discount rates: the accounting move that swings reported deficits",
+      "summary": "Actuarial present value; why headlines jump year to year—education only."
+    }
+  ]
+}

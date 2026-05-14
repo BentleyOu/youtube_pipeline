@@ -1,0 +1,76 @@
+{
+  "fred_series": [
+    {
+      "id": "CPIAUCSL",
+      "label": "CPI All Urban Consumers",
+      "title_template": "New CPI print: {label} ({date})"
+    },
+    {
+      "id": "UNRATE",
+      "label": "Unemployment rate",
+      "title_template": "Jobs data just dropped: {label}"
+    }
+  ],
+  "rss_feeds": [
+    {
+      "url": "https://www.federalreserve.gov/feeds/press_all.xml",
+      "label": "Fed press releases"
+    },
+    {
+      "url": "https://www.sec.gov/news/pressreleases.rss",
+      "label": "SEC press releases"
+    },
+    {
+      "url": "https://www.consumerfinance.gov/about-us/newsroom/feed/",
+      "label": "CFPB newsroom"
+    },
+    {
+      "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+      "label": "BBC World"
+    },
+    {
+      "url": "https://feeds.apnews.com/rss/apf-topnews",
+      "label": "AP Top News"
+    },
+    {
+      "url": "https://www.theguardian.com/world/rss",
+      "label": "Guardian World"
+    },
+    {
+      "url": "https://www.theguardian.com/business/rss",
+      "label": "Guardian Business"
+    }
+  ],
+  "rss_max_items_per_feed": 20,
+  "newsapi": {
+    "enabled": false,
+    "api_key_env": "NEWSAPI_KEY",
+    "query": "(finance OR economy OR markets OR inflation OR \"interest rates\" OR \"federal reserve\" OR trade OR commodities OR sanctions OR \"foreign exchange\")",
+    "language": "en",
+    "page_size": 30,
+    "from_days_back": 2
+  },
+  "gap_fill": {
+    "enabled": true,
+    "trigger_below": 4,
+    "pad_to": 8,
+    "max_evergreen": 10,
+    "evergreen_topics_file": "topics/evergreen_topics.json"
+  },
+  "claude_ranking": {
+    "max_candidates_total": 50,
+    "instructions": "Finance-first Shorts: tie geopolitics and world news to markets, rates, trade, energy, FX, or labor when possible. Prefer breaking headlines (RSS/NewsAPI) and fresh FRED; use evergreen only when the live pool is thin or an evergreen angle clearly elevates the day. No invented facts; no pump-and-dump."
+  },
+  "topic_defaults": {
+    "category": "finance",
+    "youtube_channel_label": "Finance pipeline",
+    "video_source": "pexels",
+    "stock_library_auto": true,
+    "youtube_token_file": "",
+    "elevenlabs_voice_id": "",
+    "script_target_words": 145,
+    "script_cta_style": "standard",
+    "script_hook_style": "bold_claim",
+    "script_optimize": false
+  }
+}

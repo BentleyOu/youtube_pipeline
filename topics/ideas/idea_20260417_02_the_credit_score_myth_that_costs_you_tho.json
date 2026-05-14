@@ -1,0 +1,14 @@
+{
+  "title": "The Credit Score Myth That Costs You Thousands",
+  "category": "finance",
+  "youtube_channel_label": "Finance pipeline",
+  "video_source": "pexels",
+  "stock_library_auto": true,
+  "youtube_token_file": "",
+  "elevenlabs_voice_id": "",
+  "notes": "Debunk the common misconception that carrying a small balance on credit cards helps build credit faster. Explain how credit utilization actually works and why paying in full every month is always better for your score and wallet. Walk through the real factors that matter most for credit building: payment history, length of accounts, and keeping utilization below 30%. Show the mathematical difference in interest costs over time.",
+  "script_target_words": 145,
+  "script_cta_style": "standard",
+  "script_hook_style": "bold_claim",
+  "script_optimize": false
+}

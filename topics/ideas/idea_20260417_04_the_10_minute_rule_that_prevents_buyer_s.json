@@ -1,0 +1,14 @@
+{
+  "title": "The 10-Minute Rule That Prevents Buyer's Remorse",
+  "category": "finance",
+  "youtube_channel_label": "Finance pipeline",
+  "video_source": "pexels",
+  "stock_library_auto": true,
+  "youtube_token_file": "",
+  "elevenlabs_voice_id": "",
+  "notes": "Hook with common impulse purchase scenarios. Introduce the cooling-off period concept and psychological reasoning behind delayed gratification. Show how a simple time delay can dramatically reduce unnecessary purchases. Provide specific implementation steps viewers can use immediately for online and in-store shopping.",
+  "script_target_words": 145,
+  "script_cta_style": "standard",
+  "script_hook_style": "bold_claim",
+  "script_optimize": false
+}

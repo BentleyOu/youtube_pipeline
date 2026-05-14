@@ -1,0 +1,13 @@
+{
+  "generated_at": "2026-04-13T05:04:22.186508+00:00",
+  "selection_summary": "Looking at today's candidates, I see fresh FRED data releases for CPI (330.293) and unemployment (4.3%) from March 1st, 2026, alongside several evergreen educational angles. The macro data suggests we're in a period where inflation and employment metrics remain key audience interests - these are the numbers that drive Fed policy debates and household economic sentiment. However, raw data points alone don't create viral Shorts without a compelling narrative hook. The evergreen angles offer more digestible educational content, particularly around inflation measurement which directly connects to the fresh CPI print. I'm prioritizing the 'Headline CPI vs Core' evergreen angle because it transforms today's CPI release into an accessible explainer about why economists seem to argue over the same inflation number - a frustration many viewers experience when following financial news. This bridges the timeliness of fresh data with the educational clarity that performs well in Shorts format. I'm deprioritizing the raw FRED releases because standalone data points need more context for 60-second consumption, and the other evergreen topics (tariffs, oil shocks, bank capital) lack clear connection to immediate audience curiosity signals from today's data environment.",
+  "picks": [
+    {
+      "candidate_index": 7,
+      "source": "evergreen",
+      "title": "Why Economists Keep Fighting Over The Same Inflation Number",
+      "reason": "Connects to fresh CPI release while solving viewer confusion about conflicting inflation narratives"
+    }
+  ],
+  "topic_count": 1
+}

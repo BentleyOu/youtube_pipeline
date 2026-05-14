@@ -1,0 +1,14 @@
+{
+  "title": "Dollar Cost Averaging vs Lump Sum: The Math Might Surprise You",
+  "category": "finance",
+  "youtube_channel_label": "Finance pipeline",
+  "video_source": "pexels",
+  "stock_library_auto": true,
+  "youtube_token_file": "",
+  "elevenlabs_voice_id": "",
+  "notes": "Compare the historical performance of investing all at once versus spreading investments over time. Use general market principles to show why lump sum often wins mathematically, but dollar cost averaging can win psychologically. Frame as educational comparison, not investment advice.",
+  "script_target_words": 145,
+  "script_cta_style": "standard",
+  "script_hook_style": "bold_claim",
+  "script_optimize": false
+}

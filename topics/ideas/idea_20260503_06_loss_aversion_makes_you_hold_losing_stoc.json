@@ -1,0 +1,14 @@
+{
+  "title": "Loss Aversion Makes You Hold Losing Stocks Too Long",
+  "category": "finance",
+  "youtube_channel_label": "Finance pipeline",
+  "video_source": "pexels",
+  "stock_library_auto": true,
+  "youtube_token_file": "",
+  "elevenlabs_voice_id": "",
+  "notes": "People feel losses approximately twice as intensely as equivalent gains, leading to poor selling decisions and portfolio stagnation. Demonstrate how this bias causes investors to hold declining positions hoping to break even while selling winners too early. Provide systematic approaches to overcome emotional attachment and make rational exit decisions based on fundamentals rather than feelings.",
+  "script_target_words": 75,
+  "script_cta_style": "standard",
+  "script_hook_style": "bold_claim",
+  "script_optimize": false
+}

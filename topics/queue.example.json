@@ -1,0 +1,29 @@
+{
+  "schedule": [
+    {
+      "date": "2026-03-31",
+      "topic": "topics/topic.example.json",
+      "label": "example — replace with your episode file"
+    },
+    {
+      "date": "2026-04-01",
+      "topic": "topics/topic.example.json",
+      "label": "add one object per publish day"
+    },
+    {
+      "date": "2026-04-02",
+      "topic": "topics/topic.example.json",
+      "label": "first Short of the day"
+    },
+    {
+      "date": "2026-04-02",
+      "topic": "topics/topic.example.json",
+      "label": "same file twice is deduped; use a second topic path for two runs"
+    },
+    {
+      "date": "2026-05-01",
+      "topic": "topics/topic.example.json",
+      "label": "backlog style: earliest-run date; use topics/ideas/*.json from generate_topic_ideas.py"
+    }
+  ]
+}

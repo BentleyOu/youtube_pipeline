@@ -1,0 +1,14 @@
+{
+  "title": "Why Automating Your Savings Is The Only Way To Beat Decision Fatigue",
+  "category": "finance",
+  "youtube_channel_label": "Finance pipeline",
+  "video_source": "pexels",
+  "stock_library_auto": true,
+  "youtube_token_file": "",
+  "elevenlabs_voice_id": "",
+  "notes": "Viral Shorts arc -- \"everything you know is wrong\" (works for ANY topic in the title): hook by disrupting a common belief, not by soft setup. Tone: confident, clear, educational; no personalized advice; no telling viewers to buy/sell specific securities. Stay legally safe: general education and typical comparisons only.\n\nForce this pacing inside one continuous full_script (~60s spoken): (1) 0:00-0:05 PATTERN INTERRUPT -- one shocking counter-intuitive line that contradicts what 'everyone knows' about THIS topic; imply a simple visual the editor could show (you may name it in one short phrase). (2) 0:05-0:15 THE CONFLICT -- name the hidden tension (what people think vs what is actually happening) in plain language. (3) 0:15-0:45 THE INSIGHT / 'MATH OR MECHANISM' -- one tight comparison, analogy, or simplified numbers that make the reframe obvious; if you use a formula, do NOT use LaTeX; say it in spoken English or describe it in words (voiceover must read naturally). (4) 0:45-0:55 THE ACTION -- one concrete mental model or habit viewers can adopt (still non-personalized). (5) 0:55-0:60 THE LOOP -- FOMO or identity ('don't be like most people') + soft follow CTA that matches script_cta_style.\n\nOutput: hook/context/key_insight/cta must align with full_script; no fluff; assume a smart viewer who was about to scroll past.\n\nTopic angle: Most people think saving requires discipline and willpower -- but willpower is a finite resource that depletes across dozens of daily decisions. The real unlock is removing the decision entirely via automation: auto-transfers on payday mean you never 'choose' to save, you just spend what's left. Reference the behavioral economics concept of 'pay yourself first' and how the default effect works -- people stick with defaults, so make saving the default.",
+  "script_target_words": 145,
+  "script_cta_style": "standard",
+  "script_hook_style": "bold_claim",
+  "script_optimize": false
+}

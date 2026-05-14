@@ -1,0 +1,12 @@
+# Core pipeline (step 1): script → TTS → stock video → captions
+anthropic>=0.40.0
+python-dotenv>=1.0.0
+requests>=2.31.0
+feedparser>=6.0.11
+certifi>=2024.0.0
+openai-whisper>=20231117
+
+# YouTube Data API upload (scripts/upload_youtube_short.py)
+google-auth-oauthlib>=1.2.0
+google-auth-httplib2>=0.2.0
+google-api-python-client>=2.100.0

@@ -1,0 +1,299 @@
+{
+  "schedule": [
+    {
+      "date": "2026-04-12",
+      "topic": "topics/episodes/signal_20260413_050422_00.json",
+      "label": "auto signal_20260413_050422_00"
+    },
+    {
+      "date": "2026-04-12",
+      "topic": "topics/ideas/idea_20260412_01_why_your_credit_score_drops_after_paying.json",
+      "label": "auto idea Why Your Credit Score Drops After Paying Off Debt"
+    },
+    {
+      "date": "2026-04-13",
+      "topic": "topics/ideas/idea_20260412_02_the_psychology_behind_why_we_overspend_o.json",
+      "label": "auto idea The Psychology Behind Why We Overspend on Sales"
+    },
+    {
+      "date": "2026-04-12",
+      "topic": "topics/ideas/idea_20260412_01_why_your_brain_makes_you_bad_at_money.json",
+      "label": "auto idea Why Your Brain Makes You Bad at Money"
+    },
+    {
+      "date": "2026-04-13",
+      "topic": "topics/ideas/idea_20260412_02_the_50_30_20_rule_actually_works.json",
+      "label": "auto idea The 50/30/20 Rule Actually Works"
+    },
+    {
+      "date": "2026-04-14",
+      "topic": "topics/ideas/idea_20260412_03_compound_interest_is_financial_magic.json",
+      "label": "auto idea Compound Interest is Financial Magic"
+    },
+    {
+      "date": "2026-04-12",
+      "topic": "topics/ideas/idea_20260412_01_why_girl_math_actually_makes_financial_s.json",
+      "label": "auto idea Why Girl Math Actually Makes Financial Sense"
+    },
+    {
+      "date": "2026-04-14",
+      "topic": "topics/ideas/idea_20260414_01_why_wars_always_spike_gold_prices_but_no.json",
+      "label": "auto idea Why Wars Always Spike Gold Prices (But Not How You Think)"
+    },
+    {
+      "date": "2026-04-14",
+      "topic": "topics/ideas/idea_20260414_02_presidential_elections_vs_your_401k_the.json",
+      "label": "auto idea Presidential Elections vs Your 401k: The Real Data"
+    },
+    {
+      "date": "2026-04-15",
+      "topic": "topics/ideas/idea_20260415_01_the_24_hour_rule_kills_impulse_spending.json",
+      "label": "auto idea The 24-Hour Rule Kills Impulse Spending"
+    },
+    {
+      "date": "2026-04-16",
+      "topic": "topics/ideas/idea_20260415_02_pay_yourself_first_actually_works.json",
+      "label": "auto idea Pay Yourself First Actually Works"
+    },
+    {
+      "date": "2026-04-16",
+      "topic": "topics/ideas/idea_20260415_02_why_your_emergency_fund_should_never_tou.json",
+      "label": "auto idea Why Your Emergency Fund Should Never Touch a Savings Account"
+    },
+    {
+      "date": "2026-04-17",
+      "topic": "topics/ideas/idea_20260415_03_the_envelope_method_goes_digital_budget.json",
+      "label": "auto idea The Envelope Method Goes Digital: Budget Like Your Grandpare"
+    },
+    {
+      "date": "2026-04-18",
+      "topic": "topics/ideas/idea_20260415_04_dollar_cost_averaging_why_timing_the_mar.json",
+      "label": "auto idea Dollar-Cost Averaging: Why Timing the Market Is a Losing Gam"
+    },
+    {
+      "date": "2026-04-15",
+      "topic": "topics/ideas/idea_20260415_01_the_1_rule_that_saves_500_per_month.json",
+      "label": "auto idea The 1% Rule That Saves $500+ Per Month"
+    },
+    {
+      "date": "2026-04-17",
+      "topic": "topics/ideas/idea_20260417_01_why_your_brain_sabotages_your_budget_eve.json",
+      "label": "auto idea Why Your Brain Sabotages Your Budget Every Time"
+    },
+    {
+      "date": "2026-04-18",
+      "topic": "topics/ideas/idea_20260417_02_the_credit_score_myth_that_costs_you_tho.json",
+      "label": "auto idea The Credit Score Myth That Costs You Thousands"
+    },
+    {
+      "date": "2026-04-18",
+      "topic": "topics/ideas/idea_20260417_02_the_hidden_fee_that_s_stealing_your_reti.json",
+      "label": "auto idea The Hidden Fee That's Stealing Your Retirement"
+    },
+    {
+      "date": "2026-04-19",
+      "topic": "topics/ideas/idea_20260417_03_why_rich_people_use_credit_cards_more_th.json",
+      "label": "auto idea Why Rich People Use Credit Cards More Than Cash"
+    },
+    {
+      "date": "2026-04-20",
+      "topic": "topics/ideas/idea_20260417_04_the_10_minute_rule_that_prevents_buyer_s.json",
+      "label": "auto idea The 10-Minute Rule That Prevents Buyer's Remorse"
+    },
+    {
+      "date": "2026-04-17",
+      "topic": "topics/ideas/idea_20260417_01_why_your_credit_score_isn_t_actually_abo.json",
+      "label": "auto idea Why Your Credit Score Isn't Actually About Money"
+    },
+    {
+      "date": "2026-04-20",
+      "topic": "topics/ideas/idea_20260420_01_why_your_subscription_habits_are_secretl.json",
+      "label": "auto idea Why Your Subscription Habits Are Secretly Draining Your Futu"
+    },
+    {
+      "date": "2026-04-20",
+      "topic": "topics/ideas/idea_20260420_01_why_digital_payments_make_you_spend_12_1.json",
+      "label": "auto idea Why Digital Payments Make You Spend 12-18% More Than Cash"
+    },
+    {
+      "date": "2026-04-20",
+      "topic": "topics/ideas/idea_20260420_01_why_high_interest_rates_might_actually_s.json",
+      "label": "auto idea Why High Interest Rates Might Actually Save Your Portfolio"
+    },
+    {
+      "date": "2026-04-20",
+      "topic": "topics/ideas/idea_20260420_01_why_owning_less_physical_property_is_the.json",
+      "label": "auto idea Why Owning Less Physical Property Is The Modern Path To Fina"
+    },
+    {
+      "date": "2026-04-20",
+      "topic": "topics/ideas/idea_20260420_01_the_hidden_cost_of_waiting_for_a_housing.json",
+      "label": "auto idea The Hidden Cost Of Waiting For A Housing Market Crash To Inv"
+    },
+    {
+      "date": "2026-04-23",
+      "topic": "topics/ideas/idea_20260423_01_the_psychology_of_revenge_spending_why_y.json",
+      "label": "auto idea The Psychology Of Revenge Spending: Why You Buy Things You A"
+    },
+    {
+      "date": "2026-04-23",
+      "topic": "topics/ideas/idea_20260423_01_why_your_brain_sabotages_your_2026_inves.json",
+      "label": "auto idea Why Your Brain Sabotages Your 2026 Investment Goals"
+    },
+    {
+      "date": "2026-04-24",
+      "topic": "topics/ideas/idea_20260423_02_the_tax_write_off_most_people_miss_every.json",
+      "label": "auto idea The Tax Write-Off Most People Miss Every Year"
+    },
+    {
+      "date": "2026-04-25",
+      "topic": "topics/ideas/idea_20260423_03_dollar_cost_averaging_vs_lump_sum_the_ma.json",
+      "label": "auto idea Dollar Cost Averaging vs Lump Sum: The Math Might Surprise Y"
+    },
+    {
+      "date": "2026-04-26",
+      "topic": "topics/ideas/idea_20260423_04_the_psychology_trick_that_makes_you_spen.json",
+      "label": "auto idea The Psychology Trick That Makes You Spend 30% More"
+    },
+    {
+      "date": "2026-04-27",
+      "topic": "topics/ideas/idea_20260423_05_tax_loss_harvesting_explained_in_60_seco.json",
+      "label": "auto idea Tax Loss Harvesting Explained in 60 Seconds"
+    },
+    {
+      "date": "2026-04-28",
+      "topic": "topics/ideas/idea_20260423_06_why_rich_people_use_boring_investment_st.json",
+      "label": "auto idea Why Rich People Use Boring Investment Strategies"
+    },
+    {
+      "date": "2026-04-26",
+      "topic": "topics/ideas/idea_20260426_01_why_your_brain_sabotages_your_portfolio.json",
+      "label": "auto idea Why Your Brain Sabotages Your Portfolio Every Time"
+    },
+    {
+      "date": "2026-04-27",
+      "topic": "topics/ideas/idea_20260426_02_the_tax_loophole_rich_people_use_that_yo.json",
+      "label": "auto idea The Tax Loophole Rich People Use That You're Missing"
+    },
+    {
+      "date": "2026-04-28",
+      "topic": "topics/ideas/idea_20260426_03_your_money_anxiety_is_costing_you_thousa.json",
+      "label": "auto idea Your Money Anxiety Is Costing You Thousands"
+    },
+    {
+      "date": "2026-04-29",
+      "topic": "topics/ideas/idea_20260426_04_estate_planning_mistakes_that_destroy_ge.json",
+      "label": "auto idea Estate Planning Mistakes That Destroy Generational Wealth"
+    },
+    {
+      "date": "2026-04-30",
+      "topic": "topics/ideas/idea_20260426_05_the_psychology_trick_that_makes_you_spen.json",
+      "label": "auto idea The Psychology Trick That Makes You Spend More Money"
+    },
+    {
+      "date": "2026-05-01",
+      "topic": "topics/ideas/idea_20260426_06_tax_harvesting_strategy_the_irs_actually.json",
+      "label": "auto idea Tax Harvesting Strategy The IRS Actually Wants You To Know"
+    },
+    {
+      "date": "2026-04-26",
+      "topic": "topics/ideas/idea_20260426_01_why_your_tax_bracket_knowledge_is_costin.json",
+      "label": "auto idea Why Your Tax Bracket Knowledge Is Costing You Money"
+    },
+    {
+      "date": "2026-04-27",
+      "topic": "topics/ideas/idea_20260426_02_the_anchor_bias_that_ruins_your_investme.json",
+      "label": "auto idea The Anchor Bias That Ruins Your Investment Returns"
+    },
+    {
+      "date": "2026-04-30",
+      "topic": "topics/ideas/idea_20260430_01_why_billionaires_structure_business_expe.json",
+      "label": "auto idea Why Billionaires Structure Business Expenses as Investment L"
+    },
+    {
+      "date": "2026-05-01",
+      "topic": "topics/ideas/idea_20260430_02_the_sunk_cost_fallacy_is_bleeding_your_i.json",
+      "label": "auto idea The Sunk Cost Fallacy Is Bleeding Your Investment Account"
+    },
+    {
+      "date": "2026-05-02",
+      "topic": "topics/ideas/idea_20260430_03_why_smart_money_loves_boring_etfs_over_h.json",
+      "label": "auto idea Why Smart Money Loves Boring ETFs Over Hot Stock Picks"
+    },
+    {
+      "date": "2026-05-03",
+      "topic": "topics/ideas/idea_20260430_04_the_tax_loss_harvesting_loophole_everyon.json",
+      "label": "auto idea The Tax Loss Harvesting Loophole Everyone Should Know"
+    },
+    {
+      "date": "2026-05-04",
+      "topic": "topics/ideas/idea_20260430_05_why_your_emergency_fund_location_matters.json",
+      "label": "auto idea Why Your Emergency Fund Location Matters More Than Size"
+    },
+    {
+      "date": "2026-05-05",
+      "topic": "topics/ideas/idea_20260430_06_the_confirmation_bias_trap_that_destroys.json",
+      "label": "auto idea The Confirmation Bias Trap That Destroys Portfolio Returns"
+    },
+    {
+      "date": "2026-05-03",
+      "topic": "topics/ideas/idea_20260503_01_the_wash_sale_rule_costs_retail_investor.json",
+      "label": "auto idea The Wash Sale Rule Costs Retail Investors Thousands Unknowin"
+    },
+    {
+      "date": "2026-05-04",
+      "topic": "topics/ideas/idea_20260503_02_why_your_brain_treats_future_money_like.json",
+      "label": "auto idea Why Your Brain Treats Future Money Like Monopoly Money"
+    },
+    {
+      "date": "2026-05-05",
+      "topic": "topics/ideas/idea_20260503_03_the_able_account_tax_hack_disabled_famil.json",
+      "label": "auto idea The ABLE Account Tax Hack Disabled Families Are Missing"
+    },
+    {
+      "date": "2026-05-06",
+      "topic": "topics/ideas/idea_20260503_04_social_proof_bias_makes_you_copy_losing.json",
+      "label": "auto idea Social Proof Bias Makes You Copy Losing Investment Strategie"
+    },
+    {
+      "date": "2026-05-07",
+      "topic": "topics/ideas/idea_20260503_05_the_backdoor_roth_ira_strategy_high_earn.json",
+      "label": "auto idea The Backdoor Roth IRA Strategy High Earners Need Now"
+    },
+    {
+      "date": "2026-05-08",
+      "topic": "topics/ideas/idea_20260503_06_loss_aversion_makes_you_hold_losing_stoc.json",
+      "label": "auto idea Loss Aversion Makes You Hold Losing Stocks Too Long"
+    },
+    {
+      "date": "2026-05-07",
+      "topic": "topics/ideas/idea_20260507_01_ai_tool_finds_1_200_hidden_in_your_subsc.json",
+      "label": "auto idea AI Tool Finds $1,200 Hidden in Your Subscriptions"
+    },
+    {
+      "date": "2026-05-08",
+      "topic": "topics/ideas/idea_20260507_02_chatgpt_just_built_my_3k_side_hustle_in.json",
+      "label": "auto idea ChatGPT Just Built My $3K Side Hustle in 20 Minutes"
+    },
+    {
+      "date": "2026-05-09",
+      "topic": "topics/ideas/idea_20260507_03_this_ai_reads_every_earnings_call_so_you.json",
+      "label": "auto idea This AI Reads Every Earnings Call So You Don't Have To"
+    },
+    {
+      "date": "2026-05-10",
+      "topic": "topics/ideas/idea_20260507_04_ai_negotiated_my_bills_and_saved_me_847.json",
+      "label": "auto idea AI Negotiated My Bills and Saved Me $847 This Year"
+    },
+    {
+      "date": "2026-05-11",
+      "topic": "topics/ideas/idea_20260507_05_why_ai_bookkeeping_catches_tax_deduction.json",
+      "label": "auto idea Why AI Bookkeeping Catches Tax Deductions Humans Miss"
+    },
+    {
+      "date": "2026-05-12",
+      "topic": "topics/ideas/idea_20260507_06_ai_creates_passive_income_streams_while.json",
+      "label": "auto idea AI Creates Passive Income Streams While You Work Your 9-5"
+    }
+  ]
+}

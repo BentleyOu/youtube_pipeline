@@ -1,0 +1,14 @@
+{
+  "title": "AI Tool Finds $1,200 Hidden in Your Subscriptions",
+  "category": "finance",
+  "youtube_channel_label": "Finance pipeline",
+  "video_source": "pexels",
+  "stock_library_auto": true,
+  "youtube_token_file": "",
+  "elevenlabs_voice_id": "",
+  "notes": "Hook with the shocking amount most people waste on forgotten subscriptions. Explain how AI-powered apps like Truebill or Rocket Money analyze bank statements to identify recurring charges you forgot about. Show the step-by-step process of connecting accounts and canceling unused services. Frame as financial automation that works while you sleep, not personalized advice.",
+  "script_target_words": 75,
+  "script_cta_style": "standard",
+  "script_hook_style": "bold_claim",
+  "script_optimize": false
+}

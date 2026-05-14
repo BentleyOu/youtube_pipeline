@@ -1,0 +1,13 @@
+{
+  "generated_at": "2026-04-13T00:24:43.749577+00:00",
+  "selection_summary": "From the candidate list, I'm seeing fresh March 2026 economic data releases that would capture broad audience attention right now. The CPI reading at 330.293 and unemployment at 4.3% are both timely macro indicators that finance audiences actively track. These represent the core economic health metrics that drive Fed policy decisions and market movements - exactly what viewers seek in finance Shorts. I'm prioritizing the unemployment rate over CPI because employment data has more immediate human connection and viral potential ('what does 4.3% jobless rate mean for me?'). The CPI, while important, is more abstract for general audiences and less likely to stop the scroll. I'm only selecting one pick because the second candidate, though relevant, doesn't offer sufficiently distinct angle to justify separate coverage in today's run.",
+  "picks": [
+    {
+      "candidate_index": 1,
+      "source": "fred",
+      "title": "US Unemployment Hits 4.3% - What This Really Means for Your Job Market",
+      "reason": "Employment data has immediate personal relevance and drives scroll-stopping curiosity about job market conditions"
+    }
+  ],
+  "topic_count": 1
+}

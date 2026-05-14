@@ -1,0 +1,19 @@
+{
+  "schedule": [
+    {
+      "date": "2026-04-12",
+      "topic": "topics/episodes/signal_20260413_050422_00.json",
+      "label": "auto signal_20260413_050422_00"
+    },
+    {
+      "date": "2026-04-12",
+      "topic": "topics/ideas/idea_20260412_01_why_your_credit_score_drops_after_paying.json",
+      "label": "auto idea Why Your Credit Score Drops After Paying Off Debt"
+    },
+    {
+      "date": "2026-04-13",
+      "topic": "topics/ideas/idea_20260412_02_the_psychology_behind_why_we_overspend_o.json",
+      "label": "auto idea The Psychology Behind Why We Overspend on Sales"
+    }
+  ]
+}
