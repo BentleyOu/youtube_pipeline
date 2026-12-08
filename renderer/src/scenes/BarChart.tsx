@@ -1,7 +1,7 @@
 import React from "react";
 import { BarChartScene } from "../schema";
 import { SceneFrame, Title, rise, useEnter } from "../anim";
-import { theme } from "../theme";
+import { useTheme } from "../theme";
 
 const fmt = (v: number) => v.toLocaleString("en-US", { maximumFractionDigits: 1 });
 
@@ -25,6 +25,7 @@ export const BarChart: React.FC<{ scene: BarChartScene; accent: string }> = ({ s
 const Bar: React.FC<{ label: string; value: number; unit?: string; h: number; color: string; delay: number }> = (
   { label, value, unit, h, color, delay },
 ) => {
+  const theme = useTheme();
   const p = useEnter(delay, 20);
   return (
     <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "flex-end", height: "100%" }}>

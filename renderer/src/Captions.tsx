@@ -1,7 +1,7 @@
 import React, { useMemo } from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { Word } from "./schema";
-import { layout, theme } from "./theme";
+import { layout, useTheme } from "./theme";
 
 type Page = { start: number; end: number; words: Word[] };
 
@@ -26,6 +26,7 @@ export const toPages = (words: Word[], maxWords = 3): Page[] => {
 };
 
 export const Captions: React.FC<{ words: Word[]; accent: string }> = ({ words, accent }) => {
+  const theme = useTheme();
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -42,7 +43,7 @@ export const Captions: React.FC<{ words: Word[]; accent: string }> = ({ words, a
         return (
           <span key={i} style={{ margin: "0 14px", color: active ? accent : theme.ink,
             transform: `scale(${1 + 0.08 * pop})`, display: "inline-block",
-            textShadow: "0 6px 0 rgba(0,0,0,0.55), 0 0 24px rgba(0,0,0,0.6)" }}>
+            textShadow: theme.captionShadow }}>
             {w.text.replace(/[,.;:]$/, "")}
           </span>
         );

@@ -1,8 +1,11 @@
 import React from "react";
 import { HookScene } from "../schema";
 import { Kicker, SceneFrame, rise, useEnter } from "../anim";
+import { useTheme } from "../theme";
+import { Host } from "../illustrated/Host";
 
 export const Hook: React.FC<{ scene: HookScene; accent: string }> = ({ scene, accent }) => {
+  const theme = useTheme();
   const k = useEnter(0);
   const words = scene.title.split(" ");
   const hl = scene.highlight?.toLowerCase().replace(/[^\w$%]/g, "");
@@ -15,6 +18,11 @@ export const Hook: React.FC<{ scene: HookScene; accent: string }> = ({ scene, ac
             color={hl && w.toLowerCase().replace(/[^\w$%]/g, "") === hl ? accent : undefined} />
         ))}
       </div>
+      {theme.name === "illustrated" ? (
+        <div style={{ alignSelf: "center", marginTop: 24 }}>
+          <Host pose="wave" height={words.length > 6 ? 360 : 440} delay={8} />
+        </div>
+      ) : null}
     </SceneFrame>
   );
 };

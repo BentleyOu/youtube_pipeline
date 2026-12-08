@@ -1,16 +1,17 @@
 import React from "react";
 import { ComparisonScene } from "../schema";
 import { SceneFrame, Title, rise, useEnter } from "../anim";
-import { theme } from "../theme";
+import { useTheme } from "../theme";
 
 export const Comparison: React.FC<{ scene: ComparisonScene; accent: string }> = ({ scene, accent }) => {
+  const theme = useTheme();
   const t = useEnter(0);
   const l = useEnter(6);
   const r = useEnter(14);
   const vs = useEnter(10);
   const card = (side: ComparisonScene["left"], p: number, win: boolean) => (
     <div style={{ ...rise(p, 80), flex: 1, borderRadius: 32, padding: "48px 36px", minHeight: 520,
-      border: `4px solid ${win ? accent : theme.line}`, background: win ? `${accent}1F` : "rgba(255,255,255,0.04)",
+      border: `4px solid ${win ? accent : theme.line}`, background: win ? `${accent}1F` : theme.card,
       display: "flex", flexDirection: "column", justifyContent: "center" }}>
       <div style={{ fontSize: 44, fontWeight: 700, color: theme.quiet, marginBottom: 24 }}>{side.heading}</div>
       <div style={{ fontSize: 96, fontWeight: 900, color: win ? accent : theme.ink, lineHeight: 1 }}>{side.value}</div>

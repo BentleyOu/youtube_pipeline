@@ -64,7 +64,14 @@ def assign_scene_times(beats: list[dict], words: list[dict]) -> list[dict]:
 
 
 def build_render_props(
-    script: dict[str, Any], words: list[dict], *, audio_src: str | None, accent: str | None = None
+    script: dict[str, Any],
+    words: list[dict],
+    *,
+    audio_src: str | None,
+    accent: str | None = None,
+    style: str | None = None,
+    host: dict | None = None,
+    series: str | None = None,
 ) -> dict[str, Any]:
     props: dict[str, Any] = {
         "title": script.get("youtube_title", ""),
@@ -75,4 +82,10 @@ def build_render_props(
         props["audioSrc"] = audio_src
     if accent:
         props["accent"] = accent
+    if style:
+        props["style"] = style
+    if host:
+        props["host"] = host
+    if series:
+        props["series"] = series
     return props

@@ -1,7 +1,7 @@
 import React from "react";
 import { ListScene } from "../schema";
 import { SceneFrame, Title, rise, useEnter } from "../anim";
-import { theme } from "../theme";
+import { useTheme } from "../theme";
 
 export const List: React.FC<{ scene: ListScene; accent: string }> = ({ scene, accent }) => {
   const t = useEnter(0);
@@ -16,6 +16,7 @@ export const List: React.FC<{ scene: ListScene; accent: string }> = ({ scene, ac
 };
 
 const Item: React.FC<{ n: number; text: string; delay: number; accent: string }> = ({ n, text, delay, accent }) => {
+  const theme = useTheme();
   const p = useEnter(delay);
   return (
     <div style={{ ...rise(p, 50), display: "flex", alignItems: "center", gap: 32, marginBottom: 40 }}>

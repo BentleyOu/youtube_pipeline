@@ -1,0 +1,690 @@
+{
+ "title": "Amex Platinum vs Sapphire Reserve",
+ "accent": "#0F9D74",
+ "style": "illustrated",
+ "host": {
+  "shirt": "teal"
+ },
+ "series": "Fine Print",
+ "words": [
+  {
+   "text": "Platinum",
+   "start": 0.3,
+   "end": 0.8
+  },
+  {
+   "text": "or",
+   "start": 0.85,
+   "end": 1.08
+  },
+  {
+   "text": "Sapphire",
+   "start": 1.13,
+   "end": 1.63
+  },
+  {
+   "text": "Reserve?",
+   "start": 1.68,
+   "end": 2.135
+  },
+  {
+   "text": "Pick",
+   "start": 2.435,
+   "end": 2.755
+  },
+  {
+   "text": "wrong",
+   "start": 2.805,
+   "end": 3.17
+  },
+  {
+   "text": "and",
+   "start": 3.22,
+   "end": 3.495
+  },
+  {
+   "text": "you",
+   "start": 3.545,
+   "end": 3.82
+  },
+  {
+   "text": "overpay.",
+   "start": 3.87,
+   "end": 4.325
+  },
+  {
+   "text": "Platinum",
+   "start": 4.625,
+   "end": 5.125
+  },
+  {
+   "text": "costs",
+   "start": 5.175,
+   "end": 5.54
+  },
+  {
+   "text": "eight",
+   "start": 5.59,
+   "end": 5.955
+  },
+  {
+   "text": "ninety-five",
+   "start": 6.005,
+   "end": 6.595
+  },
+  {
+   "text": "a",
+   "start": 6.645,
+   "end": 6.83
+  },
+  {
+   "text": "year.",
+   "start": 6.88,
+   "end": 7.2
+  },
+  {
+   "text": "Sapphire",
+   "start": 7.5,
+   "end": 8.0
+  },
+  {
+   "text": "Reserve,",
+   "start": 8.05,
+   "end": 8.505
+  },
+  {
+   "text": "seven",
+   "start": 8.555,
+   "end": 8.92
+  },
+  {
+   "text": "ninety-five.",
+   "start": 8.97,
+   "end": 9.56
+  },
+  {
+   "text": "So",
+   "start": 9.86,
+   "end": 10.09
+  },
+  {
+   "text": "why",
+   "start": 10.14,
+   "end": 10.415
+  },
+  {
+   "text": "do",
+   "start": 10.465,
+   "end": 10.695
+  },
+  {
+   "text": "people",
+   "start": 10.745,
+   "end": 11.155
+  },
+  {
+   "text": "call",
+   "start": 11.205,
+   "end": 11.525
+  },
+  {
+   "text": "them",
+   "start": 11.575,
+   "end": 11.895
+  },
+  {
+   "text": "free?",
+   "start": 11.945,
+   "end": 12.265
+  },
+  {
+   "text": "Both",
+   "start": 12.565,
+   "end": 12.885
+  },
+  {
+   "text": "pile",
+   "start": 12.935,
+   "end": 13.255
+  },
+  {
+   "text": "on",
+   "start": 13.305,
+   "end": 13.535
+  },
+  {
+   "text": "credits",
+   "start": 13.585,
+   "end": 14.04
+  },
+  {
+   "text": "to",
+   "start": 14.09,
+   "end": 14.32
+  },
+  {
+   "text": "offset",
+   "start": 14.37,
+   "end": 14.78
+  },
+  {
+   "text": "the",
+   "start": 14.83,
+   "end": 15.105
+  },
+  {
+   "text": "fee.",
+   "start": 15.155,
+   "end": 15.43
+  },
+  {
+   "text": "But",
+   "start": 15.73,
+   "end": 16.005
+  },
+  {
+   "text": "a",
+   "start": 16.055,
+   "end": 16.24
+  },
+  {
+   "text": "credit",
+   "start": 16.29,
+   "end": 16.7
+  },
+  {
+   "text": "only",
+   "start": 16.75,
+   "end": 17.07
+  },
+  {
+   "text": "counts",
+   "start": 17.12,
+   "end": 17.53
+  },
+  {
+   "text": "if",
+   "start": 17.58,
+   "end": 17.81
+  },
+  {
+   "text": "you'd",
+   "start": 17.86,
+   "end": 18.18
+  },
+  {
+   "text": "spend",
+   "start": 18.23,
+   "end": 18.595
+  },
+  {
+   "text": "that",
+   "start": 18.645,
+   "end": 18.965
+  },
+  {
+   "text": "money",
+   "start": 19.015,
+   "end": 19.38
+  },
+  {
+   "text": "anyway.",
+   "start": 19.43,
+   "end": 19.84
+  },
+  {
+   "text": "Platinum",
+   "start": 20.14,
+   "end": 20.64
+  },
+  {
+   "text": "earns",
+   "start": 20.69,
+   "end": 21.055
+  },
+  {
+   "text": "five",
+   "start": 21.105,
+   "end": 21.425
+  },
+  {
+   "text": "points",
+   "start": 21.475,
+   "end": 21.885
+  },
+  {
+   "text": "on",
+   "start": 21.935,
+   "end": 22.165
+  },
+  {
+   "text": "flights",
+   "start": 22.215,
+   "end": 22.67
+  },
+  {
+   "text": "and",
+   "start": 22.72,
+   "end": 22.995
+  },
+  {
+   "text": "opens",
+   "start": 23.045,
+   "end": 23.41
+  },
+  {
+   "text": "over",
+   "start": 23.46,
+   "end": 23.78
+  },
+  {
+   "text": "fifteen",
+   "start": 23.83,
+   "end": 24.285
+  },
+  {
+   "text": "hundred",
+   "start": 24.335,
+   "end": 24.79
+  },
+  {
+   "text": "lounges.",
+   "start": 24.84,
+   "end": 25.295
+  },
+  {
+   "text": "Reserve",
+   "start": 25.595,
+   "end": 26.05
+  },
+  {
+   "text": "earns",
+   "start": 26.1,
+   "end": 26.465
+  },
+  {
+   "text": "eight",
+   "start": 26.515,
+   "end": 26.88
+  },
+  {
+   "text": "on",
+   "start": 26.93,
+   "end": 27.16
+  },
+  {
+   "text": "Chase",
+   "start": 27.21,
+   "end": 27.575
+  },
+  {
+   "text": "Travel,",
+   "start": 27.625,
+   "end": 28.035
+  },
+  {
+   "text": "plus",
+   "start": 28.085,
+   "end": 28.405
+  },
+  {
+   "text": "a",
+   "start": 28.455,
+   "end": 28.64
+  },
+  {
+   "text": "simple",
+   "start": 28.69,
+   "end": 29.1
+  },
+  {
+   "text": "three",
+   "start": 29.15,
+   "end": 29.515
+  },
+  {
+   "text": "hundred",
+   "start": 29.565,
+   "end": 30.02
+  },
+  {
+   "text": "dollar",
+   "start": 30.07,
+   "end": 30.48
+  },
+  {
+   "text": "travel",
+   "start": 30.53,
+   "end": 30.94
+  },
+  {
+   "text": "credit.",
+   "start": 30.99,
+   "end": 31.4
+  },
+  {
+   "text": "At",
+   "start": 31.7,
+   "end": 31.93
+  },
+  {
+   "text": "restaurants,",
+   "start": 31.98,
+   "end": 32.615
+  },
+  {
+   "text": "Reserve",
+   "start": 32.665,
+   "end": 33.12
+  },
+  {
+   "text": "earns",
+   "start": 33.17,
+   "end": 33.535
+  },
+  {
+   "text": "three",
+   "start": 33.585,
+   "end": 33.95
+  },
+  {
+   "text": "points",
+   "start": 34.0,
+   "end": 34.41
+  },
+  {
+   "text": "per",
+   "start": 34.46,
+   "end": 34.735
+  },
+  {
+   "text": "dollar.",
+   "start": 34.785,
+   "end": 35.195
+  },
+  {
+   "text": "Platinum",
+   "start": 35.495,
+   "end": 35.995
+  },
+  {
+   "text": "earns",
+   "start": 36.045,
+   "end": 36.41
+  },
+  {
+   "text": "just",
+   "start": 36.46,
+   "end": 36.78
+  },
+  {
+   "text": "one.",
+   "start": 36.83,
+   "end": 37.105
+  },
+  {
+   "text": "So,",
+   "start": 37.405,
+   "end": 37.635
+  },
+  {
+   "text": "fly",
+   "start": 37.685,
+   "end": 37.96
+  },
+  {
+   "text": "a",
+   "start": 38.01,
+   "end": 38.195
+  },
+  {
+   "text": "lot",
+   "start": 38.245,
+   "end": 38.52
+  },
+  {
+   "text": "and",
+   "start": 38.57,
+   "end": 38.845
+  },
+  {
+   "text": "love",
+   "start": 38.895,
+   "end": 39.215
+  },
+  {
+   "text": "lounges?",
+   "start": 39.265,
+   "end": 39.72
+  },
+  {
+   "text": "Platinum.",
+   "start": 40.02,
+   "end": 40.52
+  },
+  {
+   "text": "Eat",
+   "start": 40.82,
+   "end": 41.095
+  },
+  {
+   "text": "out",
+   "start": 41.145,
+   "end": 41.42
+  },
+  {
+   "text": "and",
+   "start": 41.47,
+   "end": 41.745
+  },
+  {
+   "text": "want",
+   "start": 41.795,
+   "end": 42.115
+  },
+  {
+   "text": "simple",
+   "start": 42.165,
+   "end": 42.575
+  },
+  {
+   "text": "credits?",
+   "start": 42.625,
+   "end": 43.08
+  },
+  {
+   "text": "Reserve.",
+   "start": 43.38,
+   "end": 43.835
+  },
+  {
+   "text": "Terms",
+   "start": 44.135,
+   "end": 44.5
+  },
+  {
+   "text": "change,",
+   "start": 44.55,
+   "end": 44.96
+  },
+  {
+   "text": "so",
+   "start": 45.01,
+   "end": 45.24
+  },
+  {
+   "text": "check",
+   "start": 45.29,
+   "end": 45.655
+  },
+  {
+   "text": "before",
+   "start": 45.705,
+   "end": 46.115
+  },
+  {
+   "text": "you",
+   "start": 46.165,
+   "end": 46.44
+  },
+  {
+   "text": "apply.",
+   "start": 46.49,
+   "end": 46.855
+  },
+  {
+   "text": "Because",
+   "start": 47.155,
+   "end": 47.61
+  },
+  {
+   "text": "picking",
+   "start": 47.66,
+   "end": 48.115
+  },
+  {
+   "text": "wrong",
+   "start": 48.165,
+   "end": 48.53
+  },
+  {
+   "text": "means",
+   "start": 48.58,
+   "end": 48.945
+  },
+  {
+   "text": "you",
+   "start": 48.995,
+   "end": 49.27
+  },
+  {
+   "text": "overpay.",
+   "start": 49.32,
+   "end": 49.775
+  }
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "kicker": "Card wars",
+   "title": "Which premium card is for you?",
+   "highlight": "you",
+   "start": 0.2,
+   "end": 4.575
+  },
+  {
+   "type": "explainer",
+   "title": "The price of entry",
+   "pose": "shrug",
+   "props": [
+    {
+     "icon": "card",
+     "color": "silver",
+     "text": "Platinum",
+     "value": "$895",
+     "label": "Amex Platinum"
+    },
+    {
+     "icon": "card",
+     "color": "navy",
+     "text": "Reserve",
+     "value": "$795",
+     "label": "Sapphire Reserve"
+    }
+   ],
+   "start": 4.525,
+   "end": 12.515
+  },
+  {
+   "type": "illustration",
+   "title": "Who pays for your perks?",
+   "caption": "Unused credits are worth $0",
+   "layers": [
+    "<g><rect x=\"290\" y=\"700\" width=\"320\" height=\"34\" rx=\"10\" fill=\"#C9CED6\" stroke=\"#1F1B2D\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><polygon points=\"450,560 375,700 525,700\" fill=\"#FFC23D\" stroke=\"#1F1B2D\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><rect x=\"110\" y=\"545\" width=\"680\" height=\"30\" rx=\"12\" fill=\"#FF6B4A\" stroke=\"#1F1B2D\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\" transform=\"rotate(-6 450 560)\" /></g>",
+    "<g transform=\"rotate(-6 450 560)\"><path d=\"M 190 410 Q 190 360 220 360 Q 250 360 250 410\" fill=\"none\" stroke=\"#1F1B2D\" stroke-width=\"14\" stroke-linecap=\"round\" /><rect x=\"140\" y=\"405\" width=\"160\" height=\"140\" rx=\"20\" fill=\"#2A3A73\" stroke=\"#1F1B2D\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><text x=\"220\" y=\"482\" text-anchor=\"middle\" font-size=\"54\" font-weight=\"900\" fill=\"#FFFFFF\">$895</text><text x=\"220\" y=\"522\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"800\" fill=\"#FFFFFF\">FEE</text></g>",
+    "<g transform=\"rotate(-6 450 560)\"><rect x=\"580\" y=\"485\" width=\"190\" height=\"60\" rx=\"10\" fill=\"#3DBE6B\" stroke=\"#1F1B2D\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><text x=\"675\" y=\"528\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"900\" fill=\"#1F1B2D\">$300</text><rect x=\"595\" y=\"425\" width=\"170\" height=\"60\" rx=\"10\" fill=\"#FFC23D\" stroke=\"#1F1B2D\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><text x=\"680\" y=\"468\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"900\" fill=\"#1F1B2D\">$200</text></g>",
+    "<g transform=\"rotate(-6 450 560)\"><rect x=\"585\" y=\"365\" width=\"190\" height=\"60\" rx=\"10\" fill=\"#FFFFFF\" fill-opacity=\"0.6\" stroke=\"#1F1B2D\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-dasharray=\"14 12\" /><text x=\"680\" y=\"407\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"800\" fill=\"#1F1B2D\" opacity=\"0.5\">unused</text><rect x=\"600\" y=\"305\" width=\"160\" height=\"60\" rx=\"10\" fill=\"#FFFFFF\" fill-opacity=\"0.6\" stroke=\"#1F1B2D\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-dasharray=\"14 12\" /><text x=\"680\" y=\"347\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"800\" fill=\"#1F1B2D\" opacity=\"0.5\">unused</text></g>",
+    "<g><text x=\"225\" y=\"300\" text-anchor=\"middle\" font-size=\"40\" font-weight=\"800\" fill=\"#1F1B2D\">what you pay</text><text x=\"680\" y=\"230\" text-anchor=\"middle\" font-size=\"40\" font-weight=\"800\" fill=\"#1F1B2D\">what you use</text></g>"
+   ],
+   "start": 12.465,
+   "end": 20.09
+  },
+  {
+   "type": "versus",
+   "title": "Travel perks",
+   "left": {
+    "name": "Platinum",
+    "icon": "plane",
+    "points": [
+     "5x on flights",
+     "1,550+ lounges"
+    ]
+   },
+   "right": {
+    "name": "Reserve",
+    "icon": "plane",
+    "color": "navy",
+    "points": [
+     "8x via Chase Travel",
+     "$300 travel credit"
+    ]
+   },
+   "start": 20.04,
+   "end": 31.65
+  },
+  {
+   "type": "explainer",
+   "pose": "point",
+   "props": [
+    {
+     "icon": "food",
+     "color": "navy",
+     "lottie": "coin-bounce",
+     "value": "3x",
+     "label": "Reserve on dining"
+    },
+    {
+     "icon": "food",
+     "color": "silver",
+     "value": "1x",
+     "label": "Platinum on dining"
+    }
+   ],
+   "start": 31.6,
+   "end": 37.355
+  },
+  {
+   "type": "versus",
+   "title": "Pick yours",
+   "left": {
+    "name": "Platinum",
+    "icon": "card",
+    "color": "silver",
+    "text": "Platinum",
+    "points": [
+     "Flies often",
+     "Loves lounges"
+    ]
+   },
+   "right": {
+    "name": "Reserve",
+    "icon": "card",
+    "color": "navy",
+    "text": "Reserve",
+    "points": [
+     "Eats out a lot",
+     "Wants simple credits"
+    ]
+   },
+   "start": 37.305,
+   "end": 44.085
+  },
+  {
+   "type": "cta",
+   "title": "Know the card before the fee hits",
+   "subtitle": "Terms as of Oct 2026",
+   "start": 44.035,
+   "end": 50.025
+  }
+ ]
+}

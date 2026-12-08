@@ -1,0 +1,12 @@
+{
+  "note": "Lottie animations the illustrated style can use as props. Add with renderer/scripts/add_lottie.py; only use files whose license allows commercial use (e.g. LottieFiles free animations under the Lottie Simple License).",
+  "animations": [
+    {
+      "name": "coin-bounce",
+      "description": "a gold coin spinning and bouncing (money earned, a reward, a payout)",
+      "source": "made for this repo",
+      "license": "own work",
+      "seconds": 2.0
+    }
+  ]
+}

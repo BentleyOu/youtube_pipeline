@@ -34,7 +34,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from pipeline_core.scene_script import (  # noqa: E402
-    arc_problems, full_narration, generate_scene_script, scene_sequence,
+    SERIES, arc_problems, full_narration, generate_scene_script, scene_sequence,
 )
 from pipeline_core.scene_timing import build_render_props, estimate_words, words_from_chars  # noqa: E402
 
@@ -248,7 +248,10 @@ def main() -> int:
         normalize_loudness(run_dir / "voiceover.mp3")
     _write(run_dir / "words.json", words)
 
-    props = build_render_props(script, words, audio_src=audio, accent=topic.get("accent"))
+    props = build_render_props(
+        script, words, audio_src=audio, accent=topic.get("accent") or SERIES.get(topic.get("series", "")),
+        style=topic.get("style"), host=topic.get("host"), series=topic.get("series"),
+    )
     print("→ Rendering with Remotion…", flush=True)
     final = render(run_dir, props)
 
