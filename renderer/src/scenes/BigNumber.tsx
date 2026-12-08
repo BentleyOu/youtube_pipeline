@@ -2,9 +2,10 @@ import React from "react";
 import { interpolate, useCurrentFrame, Easing } from "remotion";
 import { BigNumberScene } from "../schema";
 import { SceneFrame, rise, useEnter } from "../anim";
-import { theme } from "../theme";
+import { useTheme } from "../theme";
 
 export const BigNumber: React.FC<{ scene: BigNumberScene; accent: string }> = ({ scene, accent }) => {
+  const theme = useTheme();
   const frame = useCurrentFrame();
   const p = useEnter(0);
   const label = useEnter(12);

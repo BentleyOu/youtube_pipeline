@@ -1,9 +1,10 @@
 import React from "react";
 import { QuoteScene } from "../schema";
 import { SceneFrame, rise, useEnter } from "../anim";
-import { theme } from "../theme";
+import { useTheme } from "../theme";
 
 export const Quote: React.FC<{ scene: QuoteScene; accent: string }> = ({ scene, accent }) => {
+  const theme = useTheme();
   const p = useEnter(0);
   const s = useEnter(14);
   return (

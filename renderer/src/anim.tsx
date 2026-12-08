@@ -6,7 +6,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { layout, theme } from "./theme";
+import { layout, useTheme } from "./theme";
 
 // Spring from 0 to 1, starting `delay` frames into the current Sequence.
 export const useEnter = (delay = 0, damping = 18) => {
@@ -44,6 +44,7 @@ export const SceneFrame: React.FC<{
   children: React.ReactNode;
   justify?: React.CSSProperties["justifyContent"];
 }> = ({ children, justify = "center" }) => {
+  const theme = useTheme();
   const exit = useExit();
   const drift = useDrift();
   return (

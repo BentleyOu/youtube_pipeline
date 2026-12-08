@@ -1,9 +1,10 @@
 import React from "react";
 import { TimelineScene } from "../schema";
 import { SceneFrame, Title, rise, useEnter } from "../anim";
-import { theme } from "../theme";
+import { useTheme } from "../theme";
 
 export const Timeline: React.FC<{ scene: TimelineScene; accent: string }> = ({ scene, accent }) => {
+  const theme = useTheme();
   const t = useEnter(0);
   const n = scene.points.length;
   const line = useEnter(6, 30);
@@ -24,6 +25,7 @@ export const Timeline: React.FC<{ scene: TimelineScene; accent: string }> = ({ s
 const Point: React.FC<{ label: string; value: string; delay: number; accent: string; last: boolean }> = (
   { label, value, delay, accent, last },
 ) => {
+  const theme = useTheme();
   const p = useEnter(delay);
   return (
     <div style={{ ...rise(p, 40), position: "relative", marginBottom: 56 }}>

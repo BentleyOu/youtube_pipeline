@@ -60,6 +60,52 @@ export type CtaScene = Base & {
   subtitle?: string;
 };
 
+// --- Illustrated scenes (cartoon explainer style) ---------------------------
+
+export const ICONS = [
+  "card", "coin", "cash", "piggy", "plane", "hotel", "food", "lounge", "gift",
+  "chip", "robot", "building", "capitol", "newspaper", "phone", "chartUp",
+  "chartDown", "shield", "clock", "bulb", "globe", "warning", "house", "person",
+  "scale", "handshake",
+] as const;
+export type IconName = (typeof ICONS)[number];
+
+export const POSES = ["neutral", "wave", "point", "present", "think", "shrug", "celebrate", "worried"] as const;
+export type Pose = (typeof POSES)[number];
+
+export type PropItem = {
+  icon: IconName;
+  label?: string; // short caption under or beside the prop
+  value?: string; // optional big value, e.g. "$795"
+  color?: string; // palette name ("coral", "navy", ...) or CSS colour
+  text?: string; // text printed on the prop itself (card name, headline)
+};
+
+export type ExplainerScene = Base & {
+  type: "explainer";
+  title?: string;
+  pose?: Pose; // what the host does while this beat is spoken
+  props: PropItem[]; // 1-3 illustrated props, revealed one by one
+  flow?: boolean; // draw arrows between props (cause -> effect)
+  hostSide?: "left" | "right";
+};
+
+export type VersusSide = {
+  name: string; // "Amex Platinum"
+  icon: IconName;
+  color?: string;
+  text?: string; // printed on the prop, e.g. card name
+  points: string[]; // 1-3 short perks or facts
+};
+
+export type VersusScene = Base & {
+  type: "versus";
+  title?: string;
+  left: VersusSide;
+  right: VersusSide;
+  winner?: "left" | "right";
+};
+
 export type Scene =
   | HookScene
   | BigNumberScene
@@ -68,14 +114,25 @@ export type Scene =
   | TimelineScene
   | ListScene
   | QuoteScene
-  | CtaScene;
+  | CtaScene
+  | ExplainerScene
+  | VersusScene;
 
 export type ShortProps = {
   title: string;
   audioSrc?: string; // file in public/ (staticFile) or an http(s) URL
   accent?: string; // CSS colour for highlights
+  style?: "motion" | "illustrated"; // look of the whole video; default "motion"
+  host?: HostLook; // illustrated style: the recurring presenter character
   words: Word[];
   scenes: Scene[];
+};
+
+export type HostLook = {
+  shirt?: string; // palette name or CSS colour
+  skin?: string;
+  hair?: string;
+  glasses?: boolean;
 };
 
 export const FPS = 30;

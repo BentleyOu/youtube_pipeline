@@ -31,9 +31,9 @@ BEATS = [
 ]
 
 
-def main() -> None:
+def build(beats, title: str, accent: str, name: str, **extra) -> None:
     t, words, scenes = 0.3, [], []
-    for text, scene in BEATS:
+    for text, scene in beats:
         start = t
         for tok in text.split():
             dur = 0.14 + 0.045 * len(re.sub(r"\W", "", tok))
@@ -42,10 +42,14 @@ def main() -> None:
             if re.search(r"[.!?]$", tok):
                 t += 0.25
         scenes.append({**scene, "start": round(max(0, start - 0.1), 3), "end": round(t - 0.05, 3)})
-    out = {"title": "The Rule of 72", "accent": "#3DDC97", "words": words, "scenes": scenes}
-    path = Path(__file__).resolve().parent.parent / "sample" / "rule-of-72.json"
+    out = {"title": title, "accent": accent, **extra, "words": words, "scenes": scenes}
+    path = Path(__file__).resolve().parent.parent / "sample" / f"{name}.json"
     path.write_text(json.dumps(out, indent=1))
     print(f"{path}: {len(words)} words, {t:.1f}s")
+
+
+def main() -> None:
+    build(BEATS, "The Rule of 72", "#3DDC97", "rule-of-72")
 
 
 if __name__ == "__main__":

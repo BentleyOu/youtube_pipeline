@@ -154,7 +154,10 @@ def main() -> int:
         normalize_loudness(run_dir / "voiceover.mp3")
     _write(run_dir / "words.json", words)
 
-    props = build_render_props(script, words, audio_src=audio, accent=topic.get("accent"))
+    props = build_render_props(
+        script, words, audio_src=audio, accent=topic.get("accent"),
+        style=topic.get("style"), host=topic.get("host"),
+    )
     print("→ Rendering with Remotion…", flush=True)
     final = render(run_dir, props)
 

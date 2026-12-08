@@ -4,13 +4,16 @@ import { ShortProps } from "./schema";
 import { Background } from "./Background";
 import { Captions } from "./Captions";
 import { SceneView } from "./scenes";
-import { theme } from "./theme";
+import { ThemeProvider, themeFor } from "./theme";
+import { ClockContext } from "./illustrated/clock";
 
-export const Short: React.FC<ShortProps> = ({ audioSrc, accent, words, scenes }) => {
+export const Short: React.FC<ShortProps> = ({ audioSrc, accent, words, scenes, style, host }) => {
   const { fps } = useVideoConfig();
+  const theme = themeFor(style);
   const color = accent ?? theme.accentDefault;
   const src = audioSrc ? (/^https?:/.test(audioSrc) ? audioSrc : staticFile(audioSrc)) : null;
   return (
+    <ThemeProvider value={theme}>
     <AbsoluteFill>
       <Background accent={color} />
       {scenes.map((s, i) => {
@@ -18,12 +21,15 @@ export const Short: React.FC<ShortProps> = ({ audioSrc, accent, words, scenes })
         const dur = Math.max(1, Math.round(s.end * fps) - from);
         return (
           <Sequence key={i} name={`${i + 1}. ${s.type}`} from={from} durationInFrames={dur}>
-            <SceneView scene={s} accent={color} />
+            <ClockContext.Provider value={{ offset: from / fps, words, host }}>
+              <SceneView scene={s} accent={color} />
+            </ClockContext.Provider>
           </Sequence>
         );
       })}
       <Captions words={words} accent={color} />
       {src ? <Audio src={src} /> : null}
     </AbsoluteFill>
+    </ThemeProvider>
   );
 };
