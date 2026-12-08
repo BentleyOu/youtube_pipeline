@@ -28,7 +28,9 @@ from dotenv import load_dotenv
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from pipeline_core.scene_script import full_narration, generate_scene_script  # noqa: E402
+from pipeline_core.scene_script import (  # noqa: E402
+    arc_problems, full_narration, generate_scene_script, scene_sequence,
+)
 from pipeline_core.scene_timing import build_render_props, estimate_words, words_from_chars  # noqa: E402
 
 RENDERER = ROOT / "renderer"
@@ -82,6 +84,37 @@ def render(run_dir: Path, props: dict) -> Path:
     subprocess.run(cmd, cwd=RENDERER, check=True)
     if public_rel:
         shutil.rmtree((RENDERER / "public" / public_rel).parent, ignore_errors=True)
+    return out
+
+
+def recent_sequences(limit: int = 5) -> list[list[str]]:
+    """Scene-type orders of the latest runs, newest first, so the next video looks different."""
+    out = []
+    for d in sorted((ROOT / "output" / "runs").glob("*"), reverse=True):
+        try:
+            seq = scene_sequence(json.loads((d / "script.json").read_text()))
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+        if seq and seq not in out:
+            out.append(seq)
+        if len(out) >= limit:
+            break
+    return out
+
+
+def arc_timing_problems(script: dict, scenes: list[dict]) -> list[str]:
+    """Check the voiced arc: tension starts by about 4 s, payoff lands in the second half."""
+    beats = script.get("beats", [])
+    if not all(b.get("arc") for b in beats):
+        return ["script has no story arc (made before arc rules); regenerate it"]
+    out = list(arc_problems(beats))
+    total = scenes[-1]["end"] if scenes else 0
+    t = next((s["start"] for b, s in zip(beats, scenes) if b["arc"] == "tension"), None)
+    p = next((s["start"] for b, s in zip(beats, scenes) if b["arc"] == "payoff"), None)
+    if t is not None and t > 4.5:
+        out.append(f"hook runs too long: tension starts at {t:.1f}s (target 3s)")
+    if p is not None and total and p < 0.55 * total:
+        out.append(f"payoff comes too early at {p:.1f}s of {total:.1f}s")
     return out
 
 
@@ -139,7 +172,7 @@ def main() -> int:
         _write(run_dir / "topic.json", topic)
         research = args.research.read_text() if args.research else None
         print("→ Writing scene script with Claude…", flush=True)
-        script = generate_scene_script(topic, research)
+        script = generate_scene_script(topic, research, avoid_sequences=recent_sequences())
         script["full_script"] = full_narration(script)
         _write(run_dir / "script.json", script)
     print(f"  {len(script['beats'])} beats: " + ", ".join(b["scene"]["type"] for b in script["beats"]))
@@ -163,6 +196,7 @@ def main() -> int:
     final = render(run_dir, props)
 
     report = qc(final, has_audio=audio is not None)
+    report["problems"] += arc_timing_problems(script, props["scenes"])
     _write(run_dir / "qc.json", report)
     print(f"→ QC: {report}")
     print(f"\nDone: {final}")

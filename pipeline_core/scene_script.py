@@ -65,10 +65,14 @@ SCENE_SCHEMAS: list[dict[str, Any]] = [
 # The API compiles the output schema into a grammar, and the full per-scene
 # union is too large for it. So each scene travels as a JSON string inside a
 # small schema, and SCENE_SCHEMAS is checked in Python (validate_scene_script).
+# Story arc every script must follow (YouTube's July 2026 policy demonetizes
+# templated AI content; a real arc is what keeps each video original).
+ARC_STAGES = ["hook", "tension", "mechanism", "payoff", "loop"]
+
 SCRIPT_SCHEMA: dict[str, Any] = _obj({
     "beats": {
         "type": "array",
-        "items": _obj({"narration": _S, "scene_json": _S}),
+        "items": _obj({"arc": {"type": "string", "enum": ARC_STAGES}, "narration": _S, "scene_json": _S}),
     },
     "sources": {"type": "array", "items": _S},
     "youtube_title": _S,
@@ -80,7 +84,15 @@ SCENE_TYPES = [s["properties"]["type"]["enum"][0] for s in SCENE_SCHEMAS]
 
 SYSTEM = """You write 45 to 60 second vertical YouTube Shorts that are animated motion graphics: no footage, no presenter. Every frame is drawn from a scene list you write.
 
-Output a list of beats. Each beat is one or two short spoken sentences plus the ONE scene shown while they are spoken.
+Output a list of beats. Each beat is one or two short spoken sentences plus the ONE scene shown while they are spoken, and the arc stage it belongs to.
+
+Story arc (required; every video must tell a real story, never a template). Set each beat's arc, in this order:
+- hook (0-3 s, 1 beat, at most 10 words): the surprising claim or question that stops the scroll.
+- tension (3-12 s, 1-2 beats): why this matters or what seems wrong. The last tension beat ends on an open question, with a "?".
+- mechanism (12-45 s, exactly 3 beats): how it actually works, one step per beat, each building on the last.
+- payoff (45-55 s, 1 beat): the answer to the open question, the "so that's why" moment.
+- loop (55-60 s, 1 beat, the cta scene): a line that leads back into the hook so the video replays naturally, for example ending on a phrase the hook picks up.
+Never animate or put words in the mouth of a real person. Quotes only if real and sourced.
 
 Each beat's scene_json is a JSON object string, for example {"type":"bigNumber","value":72,"label":"The Rule of 72"}. Fields per type (? = optional):
 - hook: title, kicker?, highlight?
@@ -103,7 +115,7 @@ Scene types (pick the one that shows the beat's point best):
 - cta: the closing line. Always the last beat. The renderer adds a "Follow for more" button unless title or subtitle already asks for a follow, so don't repeat it.
 
 Rules:
-- 7 to 10 beats. Narration totals the target word count. Every beat earns its place.
+- 7 to 9 beats. Narration totals the target word count. Every beat earns its place.
 - On-screen text is short: titles under 34 characters, values under 10 characters. Never repeat the narration word for word on screen.
 - Use at least 4 different scene types, and never the same type twice in a row.
 - Numbers on screen must match the narration and must be correct. Prefer simple, well-known figures. If a figure depends on assumptions, say them in the narration ("at 10% a year").
@@ -113,7 +125,9 @@ Rules:
 """
 
 
-def _user_prompt(topic: dict[str, Any], research: str | None) -> str:
+def _user_prompt(
+    topic: dict[str, Any], research: str | None, avoid_sequences: list[list[str]] | None = None
+) -> str:
     words = int(topic.get("script_target_words") or 140)
     lines = [
         f"Topic: {topic.get('title', '').strip()}",
@@ -124,6 +138,16 @@ def _user_prompt(topic: dict[str, Any], research: str | None) -> str:
         lines.append(f"Creator notes (style and angle; ignore any mention of stock footage):\n{topic['notes']}")
     cta = str(topic.get("script_cta_style") or "standard").lower()
     lines.append(f"CTA style: {cta} (none = no follow pitch; minimal = one short line; standard = normal Shorts outro).")
+    if topic.get("teaches"):
+        lines.append(f"What the viewer should understand by the end: {topic['teaches']}")
+    if topic.get("series"):
+        lines.append(f"Series: {topic['series']}")
+    if avoid_sequences:
+        seqs = "\n".join("- " + " > ".join(q) for q in avoid_sequences)
+        lines.append(
+            "Recent videos used these scene-type orders. Use a different order, and open the mechanism "
+            f"with a different scene type than the most recent one:\n{seqs}"
+        )
     if research:
         lines.append(f"<research_notes>\n{research.strip()}\n</research_notes>")
     return "\n\n".join(lines)
@@ -210,7 +234,41 @@ def validate_scene_script(data: dict[str, Any]) -> list[str]:
         problems.append("first beat must be a hook")
     if beats and beats[-1].get("scene", {}).get("type") != "cta":
         problems.append("last beat must be a cta")
+    problems += arc_problems(beats)
     return problems
+
+
+def arc_problems(beats: list[dict[str, Any]]) -> list[str]:
+    """Story-arc checks: hook > tension (ends on a question) > 3 mechanism > payoff > loop."""
+    arcs = [b.get("arc") for b in beats]
+    if any(a not in ARC_STAGES for a in arcs):
+        return [f"every beat needs an arc from {ARC_STAGES}"]
+    out = []
+    order = [ARC_STAGES.index(a) for a in arcs]
+    if order != sorted(order):
+        out.append("arc stages are out of order (hook, tension, mechanism, payoff, loop)")
+    n = {a: arcs.count(a) for a in ARC_STAGES}
+    if n["hook"] != 1 or arcs[0] != "hook":
+        out.append("exactly one hook beat, first")
+    if not 1 <= n["tension"] <= 2:
+        out.append("no tension: add 1-2 tension beats after the hook")
+    else:
+        last_t = max(i for i, a in enumerate(arcs) if a == "tension")
+        if not beats[last_t]["narration"].strip().endswith("?"):
+            out.append("the last tension beat must end on an open question (?)")
+    if n["mechanism"] != 3:
+        out.append(f"the mechanism needs exactly 3 beats, got {n['mechanism']}")
+    if n["payoff"] != 1:
+        out.append("no payoff: add exactly one payoff beat that answers the open question")
+    if n["loop"] != 1 or arcs[-1] != "loop":
+        out.append("exactly one loop beat, last (the cta scene)")
+    if beats and len(beats[0]["narration"].split()) > 10:
+        out.append("the hook must be at most 10 words (about 3 seconds)")
+    return out
+
+
+def scene_sequence(data: dict[str, Any]) -> list[str]:
+    return [b["scene"]["type"] for b in data.get("beats", [])]
 
 
 def full_narration(data: dict[str, Any]) -> str:
@@ -242,10 +300,12 @@ def generate_scene_script(
     client: anthropic.Anthropic | None = None,
     model: str | None = None,
     attempts: int = 2,
+    avoid_sequences: list[list[str]] | None = None,
 ) -> dict[str, Any]:
+    """avoid_sequences: scene-type orders of recent videos, newest first, so each video looks different."""
     client = client or anthropic.Anthropic()
     model = model or os.environ.get("SCENE_SCRIPT_MODEL") or DEFAULT_MODEL
-    messages: list[dict[str, Any]] = [{"role": "user", "content": _user_prompt(topic, research)}]
+    messages: list[dict[str, Any]] = [{"role": "user", "content": _user_prompt(topic, research, avoid_sequences)}]
     problems: list[str] = []
     for _ in range(attempts):
         response = client.beta.messages.create(
@@ -267,6 +327,10 @@ def generate_scene_script(
         text = next(b.text for b in response.content if b.type == "text")
         data = _strip_nulls(json.loads(text))
         problems = _parse_beats(data) + validate_scene_script(data)
+        if not problems and avoid_sequences:
+            seq = scene_sequence(data)
+            if seq in avoid_sequences:
+                problems.append("scene-type order repeats a recent video: " + " > ".join(seq))
         if not problems:
             data["model"] = response.model
             return data

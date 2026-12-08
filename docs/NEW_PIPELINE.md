@@ -19,3 +19,17 @@ Steps:
 
 Setup: Node 20+, then `cd renderer && npm ci`; Python deps from `requirements-pipeline.txt`.
 To add a scene type, add it to `renderer/src/schema.ts`, a component in `renderer/src/scenes/`, and its JSON schema in `pipeline_core/scene_script.py`.
+
+## Story arc (monetization rule)
+
+YouTube stopped paying for templated AI content in July 2026, so every script follows a real arc, tagged per beat in `script.json` (`arc`):
+
+| Stage | Time | Beats |
+| --- | --- | --- |
+| hook | 0-3 s | 1, at most 10 words |
+| tension | 3-12 s | 1-2, the last ends on an open question |
+| mechanism | 12-45 s | exactly 3 |
+| payoff | 45-55 s | 1, answers the question |
+| loop | 55-60 s | 1 (the cta scene), leads back into the hook |
+
+`scene_script.arc_problems` rejects a script that breaks this (Claude gets one retry with the problems). After rendering, `make_short.py` QC also fails a video whose hook runs past about 4.5 s or whose payoff lands in the first half, which blocks upload. Each new script is shown the scene-type orders of the last 5 runs and must not repeat one, so videos don't all look alike. No real person is ever animated speaking.
