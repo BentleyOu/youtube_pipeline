@@ -1,0 +1,156 @@
+{
+  "beats": [
+    {
+      "arc": "hook",
+      "narration": "Did you know Chase may add a third Sapphire card?",
+      "scene": {
+        "type": "hook",
+        "kicker": "Did you know",
+        "title": "A third Sapphire card?",
+        "highlight": "third"
+      }
+    },
+    {
+      "arc": "tension",
+      "narration": "Right now there are two. One costs ninety-five dollars a year. The other costs seven ninety-five. So which one is actually for you?",
+      "scene": {
+        "type": "barChart",
+        "title": "The Sapphire gap",
+        "unit": "$",
+        "bars": [
+          {
+            "label": "Preferred",
+            "value": 95
+          },
+          {
+            "label": "Reserve",
+            "value": 795,
+            "highlight": true
+          }
+        ]
+      }
+    },
+    {
+      "arc": "mechanism",
+      "narration": "The Preferred is the starter. Three points per dollar on dining and gas, five on trips booked through Chase, and a hundred-dollar hotel credit that can cover the fee by itself.",
+      "scene": {
+        "type": "explainer",
+        "title": "Sapphire Preferred: $95/yr",
+        "pose": "present",
+        "props": [
+          {
+            "icon": "food",
+            "color": "blue",
+            "value": "3x",
+            "label": "Dining & gas"
+          },
+          {
+            "icon": "plane",
+            "color": "blue",
+            "value": "5x",
+            "label": "Chase Travel"
+          },
+          {
+            "icon": "hotel",
+            "color": "green",
+            "value": "$100",
+            "label": "Hotel credit*"
+          }
+        ]
+      }
+    },
+    {
+      "arc": "mechanism",
+      "narration": "The Reserve is for frequent flyers. Eight points on Chase travel, airport lounges, and a three-hundred-dollar travel credit. But that fee only pays off if you actually use the perks.",
+      "scene": {
+        "type": "versus",
+        "title": "Sapphire Reserve: $795/yr",
+        "left": {
+          "name": "Preferred",
+          "icon": "card",
+          "color": "blue",
+          "text": "Preferred",
+          "points": [
+            "$95 a year",
+            "3x dining",
+            "$100 hotel credit"
+          ]
+        },
+        "right": {
+          "name": "Reserve",
+          "icon": "card",
+          "color": "navy",
+          "text": "Reserve",
+          "points": [
+            "8x Chase Travel",
+            "Airport lounges",
+            "$300 travel credit"
+          ]
+        }
+      }
+    },
+    {
+      "arc": "mechanism",
+      "narration": "Now the rumor. A card called Sapphire Vista showed up in Chase's referral terms, right between the two, then vanished. Chase hasn't announced a thing.",
+      "scene": {
+        "type": "illustration",
+        "title": "Sapphire Vista?",
+        "caption": "RUMOR: not announced by Chase",
+        "layers": [
+          "<g><rect x=\"60\" y=\"640\" width=\"260\" height=\"140\" fill=\"#C9CED6\" stroke=\"#1F1B2D\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><rect x=\"320\" y=\"500\" width=\"260\" height=\"280\" fill=\"#FFFFFF\" fill-opacity=\"0.5\" stroke=\"#1F1B2D\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-dasharray=\"18 14\" /><rect x=\"580\" y=\"360\" width=\"260\" height=\"420\" fill=\"#C9CED6\" stroke=\"#1F1B2D\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /></g>",
+          "<g><rect x=\"90\" y=\"500\" width=\"200\" height=\"128\" rx=\"16\" fill=\"#2F6FE4\" stroke=\"#1F1B2D\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><rect x=\"112\" y=\"530\" width=\"40\" height=\"30\" rx=\"6\" fill=\"#FFC23D\" stroke=\"#1F1B2D\" stroke-width=\"5\" /><text x=\"190\" y=\"600\" text-anchor=\"middle\" font-weight=\"900\" font-size=\"34\" fill=\"#FFFFFF\">Preferred</text><text x=\"190\" y=\"476\" text-anchor=\"middle\" font-weight=\"900\" font-size=\"46\" fill=\"#1F1B2D\">$95</text></g>",
+          "<g><rect x=\"610\" y=\"220\" width=\"200\" height=\"128\" rx=\"16\" fill=\"#2A3A73\" stroke=\"#1F1B2D\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><rect x=\"632\" y=\"250\" width=\"40\" height=\"30\" rx=\"6\" fill=\"#FFC23D\" stroke=\"#1F1B2D\" stroke-width=\"5\" /><text x=\"710\" y=\"320\" text-anchor=\"middle\" font-weight=\"900\" font-size=\"34\" fill=\"#FFFFFF\">Reserve</text><text x=\"710\" y=\"196\" text-anchor=\"middle\" font-weight=\"900\" font-size=\"46\" fill=\"#1F1B2D\">$795</text></g>",
+          "<g><path d=\"M 345 500 Q 350 330 450 320 Q 550 330 555 500 Z\" fill=\"#FFFFFF\" stroke=\"#1F1B2D\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><text x=\"450\" y=\"450\" text-anchor=\"middle\" font-weight=\"900\" font-size=\"110\" fill=\"#1F1B2D\">?</text><text x=\"450\" y=\"600\" text-anchor=\"middle\" font-weight=\"900\" font-size=\"40\" fill=\"#1F1B2D\">Vista?</text><text x=\"450\" y=\"650\" text-anchor=\"middle\" font-weight=\"900\" font-size=\"40\" fill=\"#1F1B2D\">$???</text></g>",
+          "<g transform=\"rotate(-12 450 160)\"><rect x=\"290\" y=\"110\" width=\"320\" height=\"100\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#E5484D\" stroke-width=\"10\" /><text x=\"450\" y=\"185\" text-anchor=\"middle\" font-weight=\"900\" font-size=\"66\" fill=\"#E5484D\">RUMOR</text></g>"
+        ]
+      }
+    },
+    {
+      "arc": "payoff",
+      "narration": "If it's real, that spot hints at a middle option, for people who outgrow the Preferred but can't justify seven ninety-five.",
+      "scene": {
+        "type": "explainer",
+        "title": "If Vista is real...",
+        "pose": "think",
+        "flow": true,
+        "props": [
+          {
+            "icon": "card",
+            "color": "blue",
+            "text": "Preferred",
+            "label": "Eat out, 1-2 trips"
+          },
+          {
+            "icon": "card",
+            "color": "silver",
+            "text": "Vista?",
+            "label": "Somewhere between"
+          },
+          {
+            "icon": "card",
+            "color": "navy",
+            "text": "Reserve",
+            "label": "Fly often, use perks"
+          }
+        ]
+      }
+    },
+    {
+      "arc": "loop",
+      "narration": "So pick the card that fits how you spend. And did you know...",
+      "scene": {
+        "type": "cta",
+        "title": "Follow for the Vista update",
+        "subtitle": "Not financial advice. Terms as of Dec 2026."
+      }
+    }
+  ],
+  "youtube_title": "Chase may be adding a third Sapphire card",
+  "sources": [
+    "https://media.chase.com/news/Meet-the-New-Chase-Sapphire-Preferred",
+    "https://www.nerdwallet.com/reviews/credit-cards/chase-sapphire-reserve",
+    "https://upgradedpoints.com/news/chase-sapphire-vista-credit-card/",
+    "https://www.insideflyer.com/posts/chase-sapphire-vista-name-surfaces-in-referral-terms/"
+  ],
+  "full_script": "Did you know Chase may add a third Sapphire card? Right now there are two. One costs ninety-five dollars a year. The other costs seven ninety-five. So which one is actually for you? The Preferred is the starter. Three points per dollar on dining and gas, five on trips booked through Chase, and a hundred-dollar hotel credit that can cover the fee by itself. The Reserve is for frequent flyers. Eight points on Chase travel, airport lounges, and a three-hundred-dollar travel credit. But that fee only pays off if you actually use the perks. Now the rumor. A card called Sapphire Vista showed up in Chase's referral terms, right between the two, then vanished. Chase hasn't announced a thing. If it's real, that spot hints at a middle option, for people who outgrow the Preferred but can't justify seven ninety-five. So pick the card that fits how you spend. And did you know..."
+}
