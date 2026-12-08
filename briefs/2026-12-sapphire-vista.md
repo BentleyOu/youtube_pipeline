@@ -78,7 +78,7 @@ Scene order: hook, barChart, explainer, versus, illustration, explainer, cta (6 
 - Should the payoff tell people to wait for Vista or not? The draft stays neutral.
 
 ## Sources
-- Chase press release, "Meet the New Chase Sapphire Preferred" (June 15, 2026): https://media.chase.com/news/Meet-the-New-Chase-Sapphire-Preferred
-- NerdWallet, Chase Sapphire Reserve review (Nov 3, 2026): https://www.nerdwallet.com/reviews/credit-cards/chase-sapphire-reserve
-- Upgraded Points, "Did Chase Accidentally Reveal Its Next Sapphire Credit Card?" (updated Dec 7, 2026): https://upgradedpoints.com/news/chase-sapphire-vista-credit-card/
-- InsideFlyer, "Chase Sapphire Vista name surfaces in referral terms" (Dec 7, 2026): https://www.insideflyer.com/posts/chase-sapphire-vista-name-surfaces-in-referral-terms/
+- [Chase press release, "Meet the New Chase Sapphire Preferred" (June 15, 2026)](https://media.chase.com/news/Meet-the-New-Chase-Sapphire-Preferred)
+- [NerdWallet, Chase Sapphire Reserve review (Nov 3, 2026)](https://www.nerdwallet.com/reviews/credit-cards/chase-sapphire-reserve)
+- [Upgraded Points, "Did Chase Accidentally Reveal Its Next Sapphire Credit Card?" (updated Dec 7, 2026)](https://upgradedpoints.com/news/chase-sapphire-vista-credit-card/)
+- [InsideFlyer, "Chase Sapphire Vista name surfaces in referral terms" (Dec 7, 2026)](https://www.insideflyer.com/posts/chase-sapphire-vista-name-surfaces-in-referral-terms/)
