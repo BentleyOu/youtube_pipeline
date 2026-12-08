@@ -5,7 +5,7 @@ Set `"style"` in the topic JSON (or in the render props) to pick the look of the
 | style | look | scene types |
 |---|---|---|
 | `motion` (default) | dark motion graphics, big type, charts | hook, bigNumber, barChart, comparison, timeline, list, quote, cta |
-| `illustrated` | cartoon explainer: warm paper, flat colour, ink outlines, a recurring host character | all of the above, plus `explainer` and `versus` |
+| `illustrated` | cartoon explainer: warm paper, flat colour, ink outlines, a recurring host character | all of the above, plus `explainer`, `versus` and `illustration` |
 
 ## Illustrated style
 
@@ -18,11 +18,24 @@ Set `"style"` in the topic JSON (or in the render props) to pick the look of the
   globe, warning, house, person, scale, handshake). Colours are palette names from `src/theme.ts`.
 - **explainer**: host beside 1-3 props that pop in one by one; `flow: true` adds arrows for cause and effect.
 - **versus**: two props face off, points tick in, optional crown for the winner.
+- **illustration**: a one-off picture Claude draws as SVG for this topic (the key visual), revealed layer by layer.
+  Every illustrated video must have one. `pipeline_core/svg_safe.py` strips everything except plain shapes and text.
+
+## Original-content rules (YouTube, July 2026)
+
+YouTube doesn't monetize templated, mass-produced AI videos and reviews the whole channel. So:
+- each illustrated video gets at least one illustration drawn for its topic (`illustration` scene, required by validation);
+- the script writer is told to tell one story with an arc, and is shown the scene orders of the last 10 runs;
+  a script that repeats one (or its first five scenes) is sent back;
+- the four series have their own accent colour and a badge (`"series"` in the topic):
+  Fine Print `#0F9D74`, How Power Works `#3B5BDB`, Inside the Machine `#8B5CF6`, Case File `#E8590C`;
+- never animate a real person's face or voice; people appear as generic figures or props.
 
 Preview: `python3 scripts/make_illustrated_sample.py`, then `npm run dev` and open `IllustratedSample`.
 
 Example topic fields:
 
 ```json
-{"title": "Amex Platinum vs Chase Sapphire Reserve", "style": "illustrated", "accent": "#FF6B4A", "host": {"shirt": "teal"}}
+{"title": "Amex Platinum vs Chase Sapphire Reserve", "series": "Fine Print", "style": "illustrated",
+ "key_visual": "a seesaw: the $895 fee outweighs the credits you'd actually use", "host": {"shirt": "teal"}}
 ```

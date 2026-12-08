@@ -10,6 +10,7 @@ import { Quote } from "./Quote";
 import { Cta } from "./Cta";
 import { Explainer } from "./Explainer";
 import { Versus } from "./Versus";
+import { Illustration } from "./Illustration";
 
 export const SceneView: React.FC<{ scene: Scene; accent: string }> = ({ scene, accent }) => {
   switch (scene.type) {
@@ -23,5 +24,6 @@ export const SceneView: React.FC<{ scene: Scene; accent: string }> = ({ scene, a
     case "cta": return <Cta scene={scene} accent={accent} />;
     case "explainer": return <Explainer scene={scene} accent={accent} />;
     case "versus": return <Versus scene={scene} accent={accent} />;
+    case "illustration": return <Illustration scene={scene} accent={accent} />;
   }
 };

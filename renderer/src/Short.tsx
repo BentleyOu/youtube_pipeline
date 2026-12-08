@@ -3,11 +3,12 @@ import { AbsoluteFill, Audio, Sequence, staticFile, useVideoConfig } from "remot
 import { ShortProps } from "./schema";
 import { Background } from "./Background";
 import { Captions } from "./Captions";
+import { SeriesBadge } from "./SeriesBadge";
 import { SceneView } from "./scenes";
 import { ThemeProvider, themeFor } from "./theme";
 import { ClockContext } from "./illustrated/clock";
 
-export const Short: React.FC<ShortProps> = ({ audioSrc, accent, words, scenes, style, host }) => {
+export const Short: React.FC<ShortProps> = ({ audioSrc, accent, words, scenes, style, host, series }) => {
   const { fps } = useVideoConfig();
   const theme = themeFor(style);
   const color = accent ?? theme.accentDefault;
@@ -27,6 +28,7 @@ export const Short: React.FC<ShortProps> = ({ audioSrc, accent, words, scenes, s
           </Sequence>
         );
       })}
+      {series ? <SeriesBadge name={series} accent={color} /> : null}
       <Captions words={words} accent={color} />
       {src ? <Audio src={src} /> : null}
     </AbsoluteFill>

@@ -71,6 +71,7 @@ def build_render_props(
     accent: str | None = None,
     style: str | None = None,
     host: dict | None = None,
+    series: str | None = None,
 ) -> dict[str, Any]:
     props: dict[str, Any] = {
         "title": script.get("youtube_title", ""),
@@ -85,4 +86,6 @@ def build_render_props(
         props["style"] = style
     if host:
         props["host"] = host
+    if series:
+        props["series"] = series
     return props

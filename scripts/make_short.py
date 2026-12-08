@@ -28,7 +28,7 @@ from dotenv import load_dotenv
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from pipeline_core.scene_script import full_narration, generate_scene_script  # noqa: E402
+from pipeline_core.scene_script import SERIES, full_narration, generate_scene_script, scene_order  # noqa: E402
 from pipeline_core.scene_timing import build_render_props, estimate_words, words_from_chars  # noqa: E402
 
 RENDERER = ROOT / "renderer"
@@ -110,6 +110,18 @@ def qc(video: Path, has_audio: bool) -> dict:
     return report
 
 
+def recent_scene_orders(limit: int = 10) -> list[list[str]]:
+    """Scene-type orders of the most recent runs, newest first, so the next video differs."""
+    runs = sorted((ROOT / "output" / "runs").glob("*/script.json"), reverse=True)[:limit]
+    orders = []
+    for p in runs:
+        try:
+            orders.append(scene_order(json.loads(p.read_text())))
+        except (OSError, ValueError):
+            continue
+    return orders
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("topic", nargs="?", type=Path, help="topic JSON")
@@ -139,7 +151,7 @@ def main() -> int:
         _write(run_dir / "topic.json", topic)
         research = args.research.read_text() if args.research else None
         print("→ Writing scene script with Claude…", flush=True)
-        script = generate_scene_script(topic, research)
+        script = generate_scene_script(topic, research, recent_orders=recent_scene_orders())
         script["full_script"] = full_narration(script)
         _write(run_dir / "script.json", script)
     print(f"  {len(script['beats'])} beats: " + ", ".join(b["scene"]["type"] for b in script["beats"]))
@@ -159,8 +171,8 @@ def main() -> int:
     _write(run_dir / "words.json", words)
 
     props = build_render_props(
-        script, words, audio_src=audio, accent=topic.get("accent"),
-        style=topic.get("style"), host=topic.get("host"),
+        script, words, audio_src=audio, accent=topic.get("accent") or SERIES.get(topic.get("series", "")),
+        style=topic.get("style"), host=topic.get("host"), series=topic.get("series"),
     )
     print("→ Rendering with Remotion…", flush=True)
     final = render(run_dir, props)

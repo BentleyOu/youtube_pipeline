@@ -106,6 +106,16 @@ export type VersusScene = Base & {
   winner?: "left" | "right";
 };
 
+// A one-off picture drawn for this topic (the key visual). `layers` are
+// sanitized inner-SVG strings on a 900x900 canvas (pipeline_core/svg_safe.py),
+// revealed in order.
+export type IllustrationScene = Base & {
+  type: "illustration";
+  title?: string;
+  caption?: string;
+  layers: string[];
+};
+
 export type Scene =
   | HookScene
   | BigNumberScene
@@ -116,7 +126,8 @@ export type Scene =
   | QuoteScene
   | CtaScene
   | ExplainerScene
-  | VersusScene;
+  | VersusScene
+  | IllustrationScene;
 
 export type ShortProps = {
   title: string;
@@ -124,6 +135,7 @@ export type ShortProps = {
   accent?: string; // CSS colour for highlights
   style?: "motion" | "illustrated"; // look of the whole video; default "motion"
   host?: HostLook; // illustrated style: the recurring presenter character
+  series?: string; // series name shown as a badge, e.g. "Fine Print"
   words: Word[];
   scenes: Scene[];
 };

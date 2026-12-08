@@ -14,6 +14,8 @@ from typing import Any
 
 import anthropic
 
+from pipeline_core.svg_safe import SvgError, svg_to_layers
+
 DEFAULT_MODEL = "claude-opus-5-5"
 
 # --- JSON schema for structured output -------------------------------------
@@ -43,7 +45,15 @@ ICONS = [
     "scale", "handshake",
 ]
 POSES = ["neutral", "wave", "point", "present", "think", "shrug", "celebrate", "worried"]
-ILLUSTRATED_TYPES = {"explainer", "versus"}
+# The channel's four series and their accent colours (The Mechanism, Dec 2026).
+SERIES = {
+    "Fine Print": "#0F9D74",          # finance
+    "How Power Works": "#3B5BDB",     # politics
+    "Inside the Machine": "#8B5CF6",  # AI
+    "Case File": "#E8590C",           # news and history
+}
+
+ILLUSTRATED_TYPES = {"explainer", "versus", "illustration"}
 PALETTE = ["coral", "teal", "mustard", "navy", "sky", "green", "red", "purple", "gold", "silver", "blue"]
 
 _VERSUS_SIDE = {
@@ -93,6 +103,10 @@ SCENE_SCHEMAS: list[dict[str, Any]] = [
         "hostSide": {"type": ["string", "null"], "enum": ["left", "right", None]},
     }),
     _obj({
+        "type": {"type": "string", "enum": ["illustration"]}, "title": _S_OPT, "caption": _S_OPT,
+        "layers": {"type": "array", "items": _S},
+    }),
+    _obj({
         "type": {"type": "string", "enum": ["versus"]}, "title": _S_OPT,
         "left": _VERSUS_SIDE, "right": _VERSUS_SIDE,
         "winner": {"type": "string", "enum": ["left", "right", "none"]},
@@ -139,6 +153,11 @@ Scene types (pick the one that shows the beat's point best):
 - quote: a short line worth reading on screen, with source only if it is real and verifiable.
 - cta: the closing line. Always the last beat. The renderer adds a "Follow for more" button unless title or subtitle already asks for a follow, so don't repeat it.
 
+Story:
+- Tell one story with an arc, not a list of facts: a hook question, the tension or common misconception, the mechanism revealed step by step, one concrete example with real numbers, and a payoff the viewer can use. Each beat should make the viewer want the next one.
+- Pick the structure that fits this topic. Do not fall back on the same order of scene types every time.
+- Never script a real person speaking, never imitate a real person's voice, and never put words in a real person's mouth. Quote people only with a real, verifiable quote and its source.
+
 Rules:
 - 7 to 10 beats. Narration totals the target word count. Every beat earns its place.
 - On-screen text is short: titles under 34 characters, values under 10 characters. Never repeat the narration word for word on screen.
@@ -159,6 +178,11 @@ ILLUSTRATED STYLE (this overrides "no presenter" above). This video is a cartoon
   - pose is one of: {", ".join(POSES)}. Match it to the beat: present/point to show something, think for a key insight, shrug for "it depends", worried for risks and downsides.
   - color: one of {", ".join(PALETTE)}. Use the same colour for the same thing across beats (e.g. one card is always silver, the other always navy).
 - versus: two illustrated items face off with 1-3 short points each (under 24 characters). Fields: left and right ({{name, icon, points, color?, text?}}), title?, winner? ("left" or "right").
+- illustration: a ONE-OFF picture you draw for this topic, shown big with an optional title and caption. Fields: svg, title?, caption?. Every video must have at least one, at the beat that carries the core idea (the key visual). Draw the mechanism itself (fees flowing between a shop, a bank and a card; a bill stuck at a 60-vote wall; data flowing into a model), not a generic icon.
+  - svg is a complete <svg viewBox="0 0 900 900"> string with 3-6 top-level <g> layers. Layers appear one by one in order, so order them like the narration (setting first, then the action, then the result).
+  - House style: flat fills from the palette above (hex values: coral #FF6B4A, teal #1FB5A8, mustard #FFC23D, navy #2A3A73, sky #7CC6FE, green #3DBE6B, red #E5484D, purple #8B6CF0, silver #C9CED6, white #FFFFFF), ink outlines stroke="#1F1B2D" stroke-width="8" with round joins, no gradients, no shadows except flat offset shapes, transparent background. Short text labels (<text> with font-size 34-56, font-weight 800, fill #1F1B2D) are fine.
+  - Allowed elements: g, path, rect, circle, ellipse, line, polyline, polygon, text, tspan. Anything else is stripped. Keep it under 30 KB.
+  - People appear only as simple generic figures (round head, body). Never draw a real person's face or likeness.
 Show ideas as things: a credit card for a card, a capitol for government, a chip or robot for AI, a newspaper for a news event, a person for an individual. Never draw or name a real person's likeness; refer to people by role in labels when possible."""
 
 
@@ -166,7 +190,9 @@ def system_prompt(style: str | None) -> str:
     return SYSTEM + (ILLUSTRATED_ADDENDUM if style == "illustrated" else "")
 
 
-def _user_prompt(topic: dict[str, Any], research: str | None) -> str:
+def _user_prompt(
+    topic: dict[str, Any], research: str | None, recent_orders: list[list[str]] | None = None
+) -> str:
     words = int(topic.get("script_target_words") or 140)
     lines = [
         f"Topic: {topic.get('title', '').strip()}",
@@ -177,6 +203,13 @@ def _user_prompt(topic: dict[str, Any], research: str | None) -> str:
         lines.append(f"Creator notes (style and angle; ignore any mention of stock footage):\n{topic['notes']}")
     cta = str(topic.get("script_cta_style") or "standard").lower()
     lines.append(f"CTA style: {cta} (none = no follow pitch; minimal = one short line; standard = normal Shorts outro).")
+    if topic.get("series"):
+        lines.append(f"Series: {topic['series']}")
+    if topic.get("key_visual"):
+        lines.append(f"Key visual idea for the illustration scene: {topic['key_visual']}")
+    if recent_orders:
+        lines.append("Scene orders of recent videos (use a different structure):\n"
+                     + "\n".join("- " + ", ".join(o) for o in recent_orders[:10]))
     if research:
         lines.append(f"<research_notes>\n{research.strip()}\n</research_notes>")
     return "\n\n".join(lines)
@@ -238,9 +271,22 @@ def _scene_schema(t: str) -> dict[str, Any] | None:
     return next((s for s in SCENE_SCHEMAS if s["properties"]["type"]["enum"][0] == t), None)
 
 
-def validate_scene_script(data: dict[str, Any], style: str | None = None) -> list[str]:
+def scene_order(data: dict[str, Any]) -> list[str]:
+    return [b.get("scene", {}).get("type", "") for b in data.get("beats", [])]
+
+
+def validate_scene_script(
+    data: dict[str, Any], style: str | None = None, recent_orders: list[list[str]] | None = None
+) -> list[str]:
     """Return a list of problems; empty means the script is renderable."""
     problems: list[str] = []
+    order = scene_order(data)
+    if style == "illustrated" and "illustration" not in order:
+        problems.append("illustrated videos need at least one illustration scene (the topic's key visual)")
+    for prev in recent_orders or []:
+        if order == prev or (len(order) > 4 and order[:5] == prev[:5]):
+            problems.append("scene order repeats a recent video (" + ", ".join(prev[:5]) + ", ...); restructure it")
+            break
     beats = data.get("beats") or []
     if not 5 <= len(beats) <= 14:
         problems.append(f"expected 5-14 beats, got {len(beats)}")
@@ -294,6 +340,12 @@ def _parse_beats(data: dict[str, Any]) -> list[str]:
             scene.pop("winner")
         if scene.get("pose") is None:
             scene.pop("pose", None)
+        if scene.get("type") == "illustration":
+            try:
+                scene["layers"] = svg_to_layers(scene.pop("svg", "") or "")
+            except SvgError as e:
+                problems.append(f"beat {i + 1}: illustration svg: {e}")
+                scene["layers"] = []
         b["scene"] = _strip_nulls(scene)
     return problems
 
@@ -305,16 +357,17 @@ def generate_scene_script(
     client: anthropic.Anthropic | None = None,
     model: str | None = None,
     attempts: int = 2,
+    recent_orders: list[list[str]] | None = None,
 ) -> dict[str, Any]:
     client = client or anthropic.Anthropic()
     model = model or os.environ.get("SCENE_SCRIPT_MODEL") or DEFAULT_MODEL
     style = topic.get("style")
-    messages: list[dict[str, Any]] = [{"role": "user", "content": _user_prompt(topic, research)}]
+    messages: list[dict[str, Any]] = [{"role": "user", "content": _user_prompt(topic, research, recent_orders)}]
     problems: list[str] = []
     for _ in range(attempts):
         response = client.beta.messages.create(
             model=model,
-            max_tokens=16000,
+            max_tokens=32000,
             betas=["server-side-fallback-2026-07-01"],
             fallbacks="default",
             output_config={
@@ -330,7 +383,7 @@ def generate_scene_script(
             raise RuntimeError("Scene script was cut off at max_tokens")
         text = next(b.text for b in response.content if b.type == "text")
         data = _strip_nulls(json.loads(text))
-        problems = _parse_beats(data) + validate_scene_script(data, style)
+        problems = _parse_beats(data) + validate_scene_script(data, style, recent_orders)
         if not problems:
             data["model"] = response.model
             return data
