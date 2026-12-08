@@ -62,10 +62,13 @@ SCENE_SCHEMAS: list[dict[str, Any]] = [
     _obj({"type": {"type": "string", "enum": ["cta"]}, "title": _S, "subtitle": _S_OPT}),
 ]
 
+# The API compiles the output schema into a grammar, and the full per-scene
+# union is too large for it. So each scene travels as a JSON string inside a
+# small schema, and SCENE_SCHEMAS is checked in Python (validate_scene_script).
 SCRIPT_SCHEMA: dict[str, Any] = _obj({
     "beats": {
         "type": "array",
-        "items": _obj({"narration": _S, "scene": {"anyOf": SCENE_SCHEMAS}}),
+        "items": _obj({"narration": _S, "scene_json": _S}),
     },
     "sources": {"type": "array", "items": _S},
     "youtube_title": _S,
@@ -78,6 +81,16 @@ SCENE_TYPES = [s["properties"]["type"]["enum"][0] for s in SCENE_SCHEMAS]
 SYSTEM = """You write 45 to 60 second vertical YouTube Shorts that are animated motion graphics: no footage, no presenter. Every frame is drawn from a scene list you write.
 
 Output a list of beats. Each beat is one or two short spoken sentences plus the ONE scene shown while they are spoken.
+
+Each beat's scene_json is a JSON object string, for example {"type":"bigNumber","value":72,"label":"The Rule of 72"}. Fields per type (? = optional):
+- hook: title, kicker?, highlight?
+- bigNumber: value (number), label, prefix?, suffix?, decimals? (integer)
+- barChart: title, bars (array of {label, value (number), highlight? (boolean)}), unit?
+- comparison: left {heading, value, note?}, right {heading, value, note?}, title?, winner? ("left" or "right")
+- timeline: title, points (array of {label, value})
+- list: title, items (array of strings)
+- quote: text, source?
+- cta: title, subtitle?
 
 Scene types (pick the one that shows the beat's point best):
 - hook: the opening line as big type. Always beat 1. Optional kicker (2-3 word label) and highlight (one word of the title to colour).
@@ -124,6 +137,54 @@ def _strip_nulls(x: Any) -> Any:
     return x
 
 
+def _is_type(v: Any, t: Any) -> bool:
+    ts = t if isinstance(t, list) else [t]
+    for x in ts:
+        if x == "null" and v is None:
+            return True
+        if x == "string" and isinstance(v, str):
+            return True
+        if x == "number" and isinstance(v, (int, float)) and not isinstance(v, bool):
+            return True
+        if x == "integer" and isinstance(v, int) and not isinstance(v, bool):
+            return True
+        if x == "boolean" and isinstance(v, bool):
+            return True
+        if x == "array" and isinstance(v, list):
+            return True
+        if x == "object" and isinstance(v, dict):
+            return True
+    return False
+
+
+def _check(value: Any, schema: dict[str, Any], path: str, out: list[str]) -> None:
+    """Minimal JSON-schema check for SCENE_SCHEMAS (nullable fields are optional)."""
+    if "enum" in schema and value not in schema["enum"]:
+        out.append(f"{path}: {value!r} not in {schema['enum']}")
+        return
+    if "type" in schema and not _is_type(value, schema["type"]):
+        out.append(f"{path}: expected {schema['type']}, got {type(value).__name__}")
+        return
+    if isinstance(value, dict) and "properties" in schema:
+        for k, sub in schema["properties"].items():
+            nullable = isinstance(sub.get("type"), list) and "null" in sub["type"]
+            if k not in value or value[k] is None:
+                if not nullable and not (k == "winner"):
+                    out.append(f"{path}.{k}: missing")
+                continue
+            _check(value[k], sub, f"{path}.{k}", out)
+        extra = set(value) - set(schema["properties"])
+        if extra:
+            out.append(f"{path}: unknown fields {sorted(extra)}")
+    if isinstance(value, list) and "items" in schema:
+        for i, item in enumerate(value):
+            _check(item, schema["items"], f"{path}[{i}]", out)
+
+
+def _scene_schema(t: str) -> dict[str, Any] | None:
+    return next((s for s in SCENE_SCHEMAS if s["properties"]["type"]["enum"][0] == t), None)
+
+
 def validate_scene_script(data: dict[str, Any]) -> list[str]:
     """Return a list of problems; empty means the script is renderable."""
     problems: list[str] = []
@@ -135,6 +196,8 @@ def validate_scene_script(data: dict[str, Any]) -> list[str]:
         t = s.get("type")
         if t not in SCENE_TYPES:
             problems.append(f"beat {i + 1}: unknown scene type {t!r}")
+        else:
+            _check(s, _scene_schema(t), f"beat {i + 1} scene", problems)
         if not str(b.get("narration", "")).strip():
             problems.append(f"beat {i + 1}: empty narration")
         if t == "barChart" and not 2 <= len(s.get("bars", [])) <= 5:
@@ -154,38 +217,62 @@ def full_narration(data: dict[str, Any]) -> str:
     return " ".join(b["narration"].strip() for b in data["beats"])
 
 
+def _parse_beats(data: dict[str, Any]) -> list[str]:
+    """Turn each beat's scene_json string into a scene object, in place."""
+    problems = []
+    for i, b in enumerate(data.get("beats", [])):
+        raw = b.pop("scene_json", None)
+        if "scene" in b:
+            continue
+        try:
+            scene = json.loads(raw or "")
+        except json.JSONDecodeError as e:
+            problems.append(f"beat {i + 1}: scene_json is not valid JSON ({e})")
+            scene = {}
+        if scene.get("winner") == "none":
+            scene.pop("winner")
+        b["scene"] = _strip_nulls(scene)
+    return problems
+
+
 def generate_scene_script(
     topic: dict[str, Any],
     research: str | None = None,
     *,
     client: anthropic.Anthropic | None = None,
     model: str | None = None,
+    attempts: int = 2,
 ) -> dict[str, Any]:
     client = client or anthropic.Anthropic()
     model = model or os.environ.get("SCENE_SCRIPT_MODEL") or DEFAULT_MODEL
-    response = client.beta.messages.create(
-        model=model,
-        max_tokens=16000,
-        betas=["server-side-fallback-2026-07-01"],
-        fallbacks="default",
-        output_config={
-            "effort": "high",
-            "format": {"type": "json_schema", "schema": SCRIPT_SCHEMA},
-        },
-        system=SYSTEM,
-        messages=[{"role": "user", "content": _user_prompt(topic, research)}],
-    )
-    if response.stop_reason == "refusal":
-        raise RuntimeError(f"Claude declined this topic: {response.stop_details}")
-    if response.stop_reason == "max_tokens":
-        raise RuntimeError("Scene script was cut off at max_tokens")
-    text = next(b.text for b in response.content if b.type == "text")
-    data = _strip_nulls(json.loads(text))
-    for b in data.get("beats", []):
-        if b.get("scene", {}).get("winner") == "none":
-            b["scene"].pop("winner")
-    problems = validate_scene_script(data)
-    if problems:
-        raise RuntimeError("Scene script failed checks: " + "; ".join(problems))
-    data["model"] = response.model
-    return data
+    messages: list[dict[str, Any]] = [{"role": "user", "content": _user_prompt(topic, research)}]
+    problems: list[str] = []
+    for _ in range(attempts):
+        response = client.beta.messages.create(
+            model=model,
+            max_tokens=16000,
+            betas=["server-side-fallback-2026-07-01"],
+            fallbacks="default",
+            output_config={
+                "effort": "high",
+                "format": {"type": "json_schema", "schema": SCRIPT_SCHEMA},
+            },
+            system=SYSTEM,
+            messages=messages,
+        )
+        if response.stop_reason == "refusal":
+            raise RuntimeError(f"Claude declined this topic: {response.stop_details}")
+        if response.stop_reason == "max_tokens":
+            raise RuntimeError("Scene script was cut off at max_tokens")
+        text = next(b.text for b in response.content if b.type == "text")
+        data = _strip_nulls(json.loads(text))
+        problems = _parse_beats(data) + validate_scene_script(data)
+        if not problems:
+            data["model"] = response.model
+            return data
+        messages += [
+            {"role": "assistant", "content": response.content},
+            {"role": "user", "content": "That script fails these checks. Return the whole script again, fixed:\n- "
+             + "\n- ".join(problems)},
+        ]
+    raise RuntimeError("Scene script failed checks: " + "; ".join(problems))
