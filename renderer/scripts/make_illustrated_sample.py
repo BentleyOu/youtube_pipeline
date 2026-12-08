@@ -45,40 +45,37 @@ KEY_VISUAL = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900">
 </g>
 </svg>"""
 
-BEATS = [
-    ("Amex Platinum or Chase Sapphire Reserve? Here's who each card is actually for.",
+# (arc stage, narration, scene). Arc stages follow pipeline_core/scene_script.py.
+ARC_BEATS = [
+    ("hook", "Platinum or Sapphire Reserve? Pick wrong and you overpay.",
      {"type": "hook", "kicker": "Card wars", "title": "Which premium card is for you?", "highlight": "you"}),
-    ("First, both are expensive. Platinum costs eight ninety-five a year. Sapphire Reserve costs seven ninety-five.",
-     {"type": "explainer", "title": "The price of entry", "pose": "present", "props": [
+    ("tension", "Platinum costs eight ninety-five a year. Sapphire Reserve, seven ninety-five. So why do people call them free?",
+     {"type": "explainer", "title": "The price of entry", "pose": "shrug", "props": [
          {"icon": "card", "color": "silver", "text": "Platinum", "value": "$895", "label": "Amex Platinum"},
          {"icon": "card", "color": "navy", "text": "Reserve", "value": "$795", "label": "Sapphire Reserve"}]}),
-    ("The fees are offset by credits. But a credit only saves you money if you'd spend that money anyway.",
+    ("mechanism", "Both pile on credits to offset the fee. But a credit only counts if you'd spend that money anyway.",
      {"type": "illustration", "title": "Who pays for your perks?", "caption": "Unused credits are worth $0",
       "layers": svg_to_layers(KEY_VISUAL)}),
-    ("For travel, Amex gives five points per dollar on flights, plus access to over fifteen hundred airport lounges. "
-     "Sapphire gives eight points on travel booked through Chase, and a simple three hundred dollar travel credit.",
+    ("mechanism", "Platinum earns five points on flights and opens over fifteen hundred lounges. "
+     "Reserve earns eight on Chase Travel, plus a simple three hundred dollar travel credit.",
      {"type": "versus", "title": "Travel perks",
-      "left": {"name": "Platinum", "icon": "plane", "points": ["5x on flights", "1,550+ lounges", "$200 airline credit"]},
+      "left": {"name": "Platinum", "icon": "plane", "points": ["5x on flights", "1,550+ lounges"]},
       "right": {"name": "Reserve", "icon": "plane", "color": "navy",
-                "points": ["8x via Chase Travel", "4x booked direct", "$300 travel credit"]}}),
-    ("But at restaurants, Sapphire Reserve wins. Three points per dollar on dining. Platinum earns just one.",
+                "points": ["8x via Chase Travel", "$300 travel credit"]}}),
+    ("mechanism", "At restaurants, Reserve earns three points per dollar. Platinum earns just one.",
      {"type": "explainer", "pose": "point", "props": [
          {"icon": "food", "color": "navy", "value": "3x", "label": "Reserve on dining"},
          {"icon": "food", "color": "silver", "value": "1x", "label": "Platinum on dining"}]}),
-    ("Platinum's value hides in lots of small monthly credits, like Uber, Resy and streaming. Forget them, and you lose money.",
-     {"type": "explainer", "pose": "shrug", "flow": True, "hostSide": "right", "props": [
-         {"icon": "gift", "label": "Lots of monthly credits"},
-         {"icon": "clock", "label": "Easy to forget"},
-         {"icon": "chartDown", "label": "Unused = lost value"}]}),
-    ("So if you fly a lot and love lounges, pick Platinum. If you eat out and want simpler credits, pick Sapphire Reserve.",
+    ("payoff", "So, fly a lot and love lounges? Platinum. Eat out and want simple credits? Reserve.",
      {"type": "versus", "title": "Pick yours",
       "left": {"name": "Platinum", "icon": "card", "color": "silver", "text": "Platinum",
                "points": ["Flies often", "Loves lounges"]},
       "right": {"name": "Reserve", "icon": "card", "color": "navy", "text": "Reserve",
                 "points": ["Eats out a lot", "Wants simple credits"]}}),
-    ("Terms change often, so check before you apply. Follow for money, explained simply.",
+    ("loop", "Terms change, so check before you apply. Because picking wrong means you overpay.",
      {"type": "cta", "title": "Know the card before the fee hits", "subtitle": "Terms as of Oct 2026"}),
 ]
+BEATS = [(text, scene) for _, text, scene in ARC_BEATS]
 
 if __name__ == "__main__":
     build(BEATS, "Amex Platinum vs Sapphire Reserve", "#0F9D74", "amex-vs-sapphire",

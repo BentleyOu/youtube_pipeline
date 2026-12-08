@@ -7,7 +7,7 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-from make_illustrated_sample import BEATS
+from make_illustrated_sample import ARC_BEATS
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -19,7 +19,7 @@ topic = {
     "host": {"shirt": "teal"},
 }
 script = {
-    "beats": [{"narration": text, "scene": scene} for text, scene in BEATS],
+    "beats": [{"arc": arc, "narration": text, "scene": scene} for arc, text, scene in ARC_BEATS],
     "youtube_title": "Amex Platinum vs Sapphire Reserve: who pays for your perks?",
     "sources": ["https://www.nerdwallet.com/credit-cards/learn/chase-sapphire-reserve-vs-amex-platinum-comparison"],
 }
