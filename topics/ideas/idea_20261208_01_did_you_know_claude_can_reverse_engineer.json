@@ -1,0 +1,14 @@
+{
+  "title": "Did You Know Claude Can Reverse-Engineer a Competitor's Entire Business Model From Public Info?",
+  "category": "finance",
+  "youtube_channel_label": "Finance pipeline",
+  "video_source": "pexels",
+  "stock_library_auto": true,
+  "youtube_token_file": "",
+  "elevenlabs_voice_id": "",
+  "notes": "Open with the hook: most people think competitive analysis requires a consulting firm, but Claude can map out how a competitor makes money using only public sources. The workflow: paste in a competitor's pricing page, About page, job postings, and customer reviews, then prompt Claude to 'infer their revenue streams, target customer, cost structure, and likely weak points, and label each as stated fact versus inference.' Show the output as a simple table: who they serve, how they charge, what they seem to invest in (hiring patterns hint at priorities), and where customer complaints reveal gaps. Close with the payoff: a one-page gap analysis that points to an underserved niche a new business could target. Remind viewers to verify the claims independently, since AI inferences are hypotheses and not facts. Keep the tone educational, with no promises of specific income.",
+  "script_target_words": 90,
+  "script_cta_style": "standard",
+  "script_hook_style": "question",
+  "script_optimize": false
+}
