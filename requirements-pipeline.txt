@@ -1,10 +1,9 @@
-# Core pipeline (step 1): script → TTS → stock video → captions
+# Core pipeline: scene script (Claude) → timed voice (ElevenLabs) → Remotion render (renderer/, Node 20+)
 anthropic>=2.18.0
 python-dotenv>=1.0.0
 requests>=2.31.0
 feedparser>=6.0.11
 certifi>=2024.0.0
-openai-whisper>=20231117
 
 # YouTube Data API upload (scripts/upload_youtube_short.py)
 google-auth-oauthlib>=1.2.0

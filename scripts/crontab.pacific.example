@@ -11,7 +11,7 @@
 #
 TZ=America/Los_Angeles
 15 11 * * * cd /Users/bentleyou/Documents/pipeline && .venv/bin/python scripts/daily_pacific_publish.py --signals-only --allow-stale-fred >>/tmp/daily_short.log 2>&1
-# Burned-in captions need ffmpeg with libass: set FFMPEG in pipeline/.env (see .env.example; macOS: brew install ffmpeg-full).
+# Renders with scripts/make_short.py (Remotion, renderer/). Needs Node 20+ and `cd renderer && npm ci` once.
 30 11 * * * cd /Users/bentleyou/Documents/pipeline && .venv/bin/python scripts/daily_pacific_publish.py --publish-only --upload --privacy private >>/tmp/daily_short.log 2>&1
 #
 # Strategy B — single chain once per day (e.g. 11:25; finishes closer to noon depending on run time):

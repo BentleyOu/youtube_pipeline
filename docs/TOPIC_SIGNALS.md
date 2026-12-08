@@ -99,7 +99,7 @@ State: `data/topic_signals_state.json` (gitignored). Override with `--state`.
 
 1. Optional: append rows to `topics/queue.json` after `--out-dir` or `--out`.
 2. Dedup across days (hash title + day) before mutating queue.
-3. Cron: **`topic_signals_propose.py --claude-pick … --out-dir …`** then **`run_daily.py`** / `run_pipeline_upload.py` per file.
+3. Cron: **`topic_signals_propose.py --claude-pick … --out-dir …`** then **`run_daily.py`** / `make_short.py --upload` per file.
 
 Track progress in [PLAN.md](../PLAN.md) FR-17 / FR-18 rows.
 

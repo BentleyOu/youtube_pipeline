@@ -6,7 +6,7 @@ Use this when **cron should not run on your Mac** (sleep, travel, or you want a 
 
 ## Cost and picking a provider
 
-**Is there a cost?** For a normal cloud VPS, **yes**: you pay the host **monthly** (or by the hour while the instance exists). Ballpark for a small always-on Linux box is often about **USD $5–15 per month** on common entry tiers; **4 GB RAM** plans land toward the upper end but match this pipeline more comfortably than 1 GB. That fee is **only the VM**—APIs (Anthropic, ElevenLabs, Pexels, etc.) are billed separately as today. Some providers offer **free credits** for new accounts; sustained “free forever” tiers are usually too small or not truly always-on.
+**Is there a cost?** For a normal cloud VPS, **yes**: you pay the host **monthly** (or by the hour while the instance exists). Ballpark for a small always-on Linux box is often about **USD $5–15 per month** on common entry tiers; **4 GB RAM** plans land toward the upper end but match this pipeline more comfortably than 1 GB. That fee is **only the VM**—APIs (Anthropic, ElevenLabs, etc.) are billed separately as today. Some providers offer **free credits** for new accounts; sustained “free forever” tiers are usually too small or not truly always-on.
 
 **Providers (any one is fine):** DigitalOcean (Droplets), Akamai Linode, Vultr, AWS Lightsail, Google Compute Engine small instance, or Hetzner Cloud (often cheaper in EU—pick a region you are okay with for latency and compliance). Create **Ubuntu 22.04 or 24.04 LTS**, attach your **SSH public key**, note the instance **public IP**, and use the **smallest size that meets the sizing table below** (prefer **2 vCPU / 4 GB RAM** if the budget allows).
 
@@ -14,10 +14,10 @@ Use this when **cron should not run on your Mac** (sleep, travel, or you want a 
 
 ## 1. VM sizing (rough)
 
-- **CPU:** 2+ vCPUs help Whisper + ffmpeg.
+- **CPU:** 2+ vCPUs help the Remotion render (headless Chrome) and ffmpeg.
 - **RAM:** 4 GB minimum; 8 GB more comfortable.
-- **Disk:** tens of GB for `.venv`, Whisper weights, `output/runs/`, logs.
-- **Network:** outbound HTTPS (Anthropic, ElevenLabs, Pexels, FRED, RSS, YouTube).
+- **Disk:** tens of GB for `.venv`, renderer/node_modules, `output/runs/`, logs.
+- **Network:** outbound HTTPS (Anthropic, ElevenLabs, FRED, RSS, YouTube, npm).
 
 ## 2. Base OS and packages (Ubuntu example)
 
@@ -27,7 +27,7 @@ sudo apt install -y python3.12 python3.12-venv git ffmpeg curl
 # If 3.12 isn’t available, use 3.11 and match your local Python where possible.
 ```
 
-**ffmpeg:** burned-in captions require **libass** (`subtitles` filter). Set **`FFMPEG=`** in `.env` to a suitable binary (see `.env.example`). Stock Ubuntu `apt install ffmpeg` sometimes omits libass; install a build that includes it (e.g. **Jonathon F’s PPA** `ffmpeg` package, or static build) and verify with `ffmpeg -filters | grep subtitles`. **`--skip-captions`** exists for debugging only.
+**Node + Chrome:** the renderer needs Node 20+ (`cd renderer && npm ci`). Remotion downloads its own headless Chrome; set `REMOTION_BROWSER` to an installed Chrome if that one fails. Captions are drawn by the renderer, so ffmpeg no longer needs libass.
 
 ## 3. Install the repo
 
@@ -117,7 +117,7 @@ Or `crontab -e` and delete the pipeline lines only.
 | `.env` | Yes, `chmod 600` |
 | YouTube token | Copied or generated |
 | `topic_signals.json` / state | Copied or bootstrapped |
-| `ffmpeg` (+ libass if captions) | Verified |
+| `ffmpeg` + Node 20+ | Verified |
 | Cron `TZ=America/Los_Angeles` | Yes |
 | Log file writable | Yes |
 

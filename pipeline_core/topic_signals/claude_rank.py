@@ -93,7 +93,7 @@ def rank_candidates_with_claude(
     if not api_key:
         raise RuntimeError("ANTHROPIC_API_KEY is not set (required for --claude-pick)")
 
-    model = model or os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-4-20250514")
+    model = model or os.environ.get("ANTHROPIC_MODEL", "claude-opus-5-5")
     n = min(max_picks, len(candidates))
 
     slim = []
