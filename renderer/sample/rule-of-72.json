@@ -1,0 +1,592 @@
+{
+ "title": "The Rule of 72",
+ "accent": "#3DDC97",
+ "words": [
+  {
+   "text": "When",
+   "start": 0.3,
+   "end": 0.62
+  },
+  {
+   "text": "does",
+   "start": 0.67,
+   "end": 0.99
+  },
+  {
+   "text": "your",
+   "start": 1.04,
+   "end": 1.36
+  },
+  {
+   "text": "money",
+   "start": 1.41,
+   "end": 1.775
+  },
+  {
+   "text": "double?",
+   "start": 1.825,
+   "end": 2.235
+  },
+  {
+   "text": "There's",
+   "start": 2.535,
+   "end": 2.945
+  },
+  {
+   "text": "a",
+   "start": 2.995,
+   "end": 3.18
+  },
+  {
+   "text": "trick",
+   "start": 3.23,
+   "end": 3.595
+  },
+  {
+   "text": "you",
+   "start": 3.645,
+   "end": 3.92
+  },
+  {
+   "text": "can",
+   "start": 3.97,
+   "end": 4.245
+  },
+  {
+   "text": "do",
+   "start": 4.295,
+   "end": 4.525
+  },
+  {
+   "text": "in",
+   "start": 4.575,
+   "end": 4.805
+  },
+  {
+   "text": "your",
+   "start": 4.855,
+   "end": 5.175
+  },
+  {
+   "text": "head.",
+   "start": 5.225,
+   "end": 5.545
+  },
+  {
+   "text": "It's",
+   "start": 5.845,
+   "end": 6.12
+  },
+  {
+   "text": "called",
+   "start": 6.17,
+   "end": 6.58
+  },
+  {
+   "text": "the",
+   "start": 6.63,
+   "end": 6.905
+  },
+  {
+   "text": "Rule",
+   "start": 6.955,
+   "end": 7.275
+  },
+  {
+   "text": "of",
+   "start": 7.325,
+   "end": 7.555
+  },
+  {
+   "text": "72.",
+   "start": 7.605,
+   "end": 7.835
+  },
+  {
+   "text": "Take",
+   "start": 8.135,
+   "end": 8.455
+  },
+  {
+   "text": "72.",
+   "start": 8.505,
+   "end": 8.735
+  },
+  {
+   "text": "Divide",
+   "start": 9.035,
+   "end": 9.445
+  },
+  {
+   "text": "it",
+   "start": 9.495,
+   "end": 9.725
+  },
+  {
+   "text": "by",
+   "start": 9.775,
+   "end": 10.005
+  },
+  {
+   "text": "your",
+   "start": 10.055,
+   "end": 10.375
+  },
+  {
+   "text": "yearly",
+   "start": 10.425,
+   "end": 10.835
+  },
+  {
+   "text": "return.",
+   "start": 10.885,
+   "end": 11.295
+  },
+  {
+   "text": "The",
+   "start": 11.595,
+   "end": 11.87
+  },
+  {
+   "text": "answer",
+   "start": 11.92,
+   "end": 12.33
+  },
+  {
+   "text": "is",
+   "start": 12.38,
+   "end": 12.61
+  },
+  {
+   "text": "how",
+   "start": 12.66,
+   "end": 12.935
+  },
+  {
+   "text": "many",
+   "start": 12.985,
+   "end": 13.305
+  },
+  {
+   "text": "years",
+   "start": 13.355,
+   "end": 13.72
+  },
+  {
+   "text": "it",
+   "start": 13.77,
+   "end": 14.0
+  },
+  {
+   "text": "takes",
+   "start": 14.05,
+   "end": 14.415
+  },
+  {
+   "text": "to",
+   "start": 14.465,
+   "end": 14.695
+  },
+  {
+   "text": "double.",
+   "start": 14.745,
+   "end": 15.155
+  },
+  {
+   "text": "A",
+   "start": 15.455,
+   "end": 15.64
+  },
+  {
+   "text": "savings",
+   "start": 15.69,
+   "end": 16.145
+  },
+  {
+   "text": "account",
+   "start": 16.195,
+   "end": 16.65
+  },
+  {
+   "text": "at",
+   "start": 16.7,
+   "end": 16.93
+  },
+  {
+   "text": "4",
+   "start": 16.98,
+   "end": 17.165
+  },
+  {
+   "text": "percent",
+   "start": 17.215,
+   "end": 17.67
+  },
+  {
+   "text": "doubles",
+   "start": 17.72,
+   "end": 18.175
+  },
+  {
+   "text": "in",
+   "start": 18.225,
+   "end": 18.455
+  },
+  {
+   "text": "18",
+   "start": 18.505,
+   "end": 18.735
+  },
+  {
+   "text": "years.",
+   "start": 18.785,
+   "end": 19.15
+  },
+  {
+   "text": "An",
+   "start": 19.45,
+   "end": 19.68
+  },
+  {
+   "text": "index",
+   "start": 19.73,
+   "end": 20.095
+  },
+  {
+   "text": "fund",
+   "start": 20.145,
+   "end": 20.465
+  },
+  {
+   "text": "averaging",
+   "start": 20.515,
+   "end": 21.06
+  },
+  {
+   "text": "10",
+   "start": 21.11,
+   "end": 21.34
+  },
+  {
+   "text": "percent",
+   "start": 21.39,
+   "end": 21.845
+  },
+  {
+   "text": "doubles",
+   "start": 21.895,
+   "end": 22.35
+  },
+  {
+   "text": "in",
+   "start": 22.4,
+   "end": 22.63
+  },
+  {
+   "text": "about",
+   "start": 22.68,
+   "end": 23.045
+  },
+  {
+   "text": "7.",
+   "start": 23.095,
+   "end": 23.28
+  },
+  {
+   "text": "So",
+   "start": 23.58,
+   "end": 23.81
+  },
+  {
+   "text": "ten",
+   "start": 23.86,
+   "end": 24.135
+  },
+  {
+   "text": "thousand",
+   "start": 24.185,
+   "end": 24.685
+  },
+  {
+   "text": "dollars",
+   "start": 24.735,
+   "end": 25.19
+  },
+  {
+   "text": "becomes",
+   "start": 25.24,
+   "end": 25.695
+  },
+  {
+   "text": "twenty,",
+   "start": 25.745,
+   "end": 26.155
+  },
+  {
+   "text": "then",
+   "start": 26.205,
+   "end": 26.525
+  },
+  {
+   "text": "forty,",
+   "start": 26.575,
+   "end": 26.94
+  },
+  {
+   "text": "then",
+   "start": 26.99,
+   "end": 27.31
+  },
+  {
+   "text": "eighty,",
+   "start": 27.36,
+   "end": 27.77
+  },
+  {
+   "text": "in",
+   "start": 27.82,
+   "end": 28.05
+  },
+  {
+   "text": "about",
+   "start": 28.1,
+   "end": 28.465
+  },
+  {
+   "text": "22",
+   "start": 28.515,
+   "end": 28.745
+  },
+  {
+   "text": "years.",
+   "start": 28.795,
+   "end": 29.16
+  },
+  {
+   "text": "It",
+   "start": 29.46,
+   "end": 29.69
+  },
+  {
+   "text": "works",
+   "start": 29.74,
+   "end": 30.105
+  },
+  {
+   "text": "against",
+   "start": 30.155,
+   "end": 30.61
+  },
+  {
+   "text": "you",
+   "start": 30.66,
+   "end": 30.935
+  },
+  {
+   "text": "too.",
+   "start": 30.985,
+   "end": 31.26
+  },
+  {
+   "text": "Credit",
+   "start": 31.56,
+   "end": 31.97
+  },
+  {
+   "text": "card",
+   "start": 32.02,
+   "end": 32.34
+  },
+  {
+   "text": "debt",
+   "start": 32.39,
+   "end": 32.71
+  },
+  {
+   "text": "at",
+   "start": 32.76,
+   "end": 32.99
+  },
+  {
+   "text": "24",
+   "start": 33.04,
+   "end": 33.27
+  },
+  {
+   "text": "percent",
+   "start": 33.32,
+   "end": 33.775
+  },
+  {
+   "text": "doubles",
+   "start": 33.825,
+   "end": 34.28
+  },
+  {
+   "text": "in",
+   "start": 34.33,
+   "end": 34.56
+  },
+  {
+   "text": "just",
+   "start": 34.61,
+   "end": 34.93
+  },
+  {
+   "text": "3",
+   "start": 34.98,
+   "end": 35.165
+  },
+  {
+   "text": "years.",
+   "start": 35.215,
+   "end": 35.58
+  },
+  {
+   "text": "Save",
+   "start": 35.88,
+   "end": 36.2
+  },
+  {
+   "text": "this,",
+   "start": 36.25,
+   "end": 36.57
+  },
+  {
+   "text": "and",
+   "start": 36.62,
+   "end": 36.895
+  },
+  {
+   "text": "follow",
+   "start": 36.945,
+   "end": 37.355
+  },
+  {
+   "text": "for",
+   "start": 37.405,
+   "end": 37.68
+  },
+  {
+   "text": "one",
+   "start": 37.73,
+   "end": 38.005
+  },
+  {
+   "text": "money",
+   "start": 38.055,
+   "end": 38.42
+  },
+  {
+   "text": "trick",
+   "start": 38.47,
+   "end": 38.835
+  },
+  {
+   "text": "a",
+   "start": 38.885,
+   "end": 39.07
+  },
+  {
+   "text": "day.",
+   "start": 39.12,
+   "end": 39.395
+  }
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "kicker": "Money math",
+   "title": "When does your money double?",
+   "highlight": "double",
+   "start": 0.2,
+   "end": 5.795
+  },
+  {
+   "type": "bigNumber",
+   "value": 72,
+   "label": "The Rule of 72",
+   "start": 5.745,
+   "end": 8.085
+  },
+  {
+   "type": "list",
+   "title": "How it works",
+   "items": [
+    "Take 72",
+    "Divide by your yearly return",
+    "That's years to double"
+   ],
+   "start": 8.035,
+   "end": 15.405
+  },
+  {
+   "type": "comparison",
+   "title": "Same math, different speed",
+   "left": {
+    "heading": "Savings at 4%",
+    "value": "18 yrs"
+   },
+   "right": {
+    "heading": "Index fund at 10%",
+    "value": "7.2 yrs"
+   },
+   "winner": "right",
+   "start": 15.355,
+   "end": 23.53
+  },
+  {
+   "type": "barChart",
+   "title": "$10,000 at 10% a year",
+   "unit": "$",
+   "bars": [
+    {
+     "label": "Today",
+     "value": 10000
+    },
+    {
+     "label": "Year 7",
+     "value": 20000
+    },
+    {
+     "label": "Year 14",
+     "value": 40000
+    },
+    {
+     "label": "Year 22",
+     "value": 80000,
+     "highlight": true
+    }
+   ],
+   "start": 23.48,
+   "end": 29.41
+  },
+  {
+   "type": "timeline",
+   "title": "$5,000 of card debt at 24%",
+   "points": [
+    {
+     "label": "Today",
+     "value": "$5,000"
+    },
+    {
+     "label": "Year 3",
+     "value": "$10,000"
+    },
+    {
+     "label": "Year 6",
+     "value": "$20,000"
+    }
+   ],
+   "start": 29.36,
+   "end": 35.83
+  },
+  {
+   "type": "cta",
+   "title": "Save this for later",
+   "subtitle": "One money trick a day",
+   "start": 35.78,
+   "end": 39.645
+  }
+ ]
+}
