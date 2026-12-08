@@ -1,3 +1,5 @@
+> **December 2026:** the stock-footage pipeline described below (Pexels, Storyblocks, Whisper alignment, burned-in captions, `run_pipeline.py`) was replaced by the motion-graphics pipeline in `PIPELINE_DESIGN.md` and `docs/NEW_PIPELINE.md`. The requirements and topic-queue sections still apply.
+
 # Product design record (PDR): YouTube Shorts pipeline
 
 | Field | Value |

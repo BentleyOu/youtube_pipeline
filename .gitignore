@@ -11,3 +11,4 @@ __pycache__/
 *.pyc
 renderer/public/runs/
 research/
+.DS_Store

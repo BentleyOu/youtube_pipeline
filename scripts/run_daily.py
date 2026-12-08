@@ -57,14 +57,13 @@ def _build_pipeline_cmd(
     token: Path | None,
     no_publish_json: bool,
 ) -> list[str]:
-    cmd: list[str] = [sys.executable, str(SCRIPTS / script_name), str(topic_path)]
-    if optimize_script:
-        cmd.append("--optimize-script")
-    if skip_captions:
-        cmd.append("--skip-captions")
+    # script_name, optimize_script and skip_captions are kept for CLI compatibility;
+    # the motion-graphics pipeline (make_short.py) has no equivalents.
+    cmd: list[str] = [sys.executable, str(SCRIPTS / "make_short.py"), str(topic_path)]
     if upload:
         cmd.extend(
             [
+                "--upload",
                 "--privacy",
                 privacy,
                 "--category-id",
@@ -124,7 +123,7 @@ def main() -> int:
     parser.add_argument(
         "--upload",
         action="store_true",
-        help="Run run_pipeline_upload.py instead of run_pipeline.py",
+        help="Upload after rendering (make_short.py --upload)",
     )
     parser.add_argument(
         "--optimize-script",
@@ -217,7 +216,7 @@ def main() -> int:
             if run_dir is None:
                 print(
                     "Warning: PIPELINE_RUN_DIR not found in pipeline output; "
-                    "completion not recorded (check run_pipeline prints PIPELINE_RUN_DIR).",
+                    "completion not recorded (check make_short.py prints PIPELINE_RUN_DIR).",
                     file=sys.stderr,
                 )
             else:

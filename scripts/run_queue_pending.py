@@ -58,14 +58,13 @@ def _build_pipeline_cmd(
     token: Path | None,
     no_publish_json: bool,
 ) -> list[str]:
-    cmd: list[str] = [sys.executable, str(SCRIPTS / script_name), str(topic_path)]
-    if optimize_script:
-        cmd.append("--optimize-script")
-    if skip_captions:
-        cmd.append("--skip-captions")
+    # script_name, optimize_script and skip_captions are kept for CLI compatibility;
+    # the motion-graphics pipeline (make_short.py) has no equivalents.
+    cmd: list[str] = [sys.executable, str(SCRIPTS / "make_short.py"), str(topic_path)]
     if upload:
         cmd.extend(
             [
+                "--upload",
                 "--privacy",
                 privacy,
                 "--category-id",
@@ -162,7 +161,7 @@ def main() -> int:
     parser.add_argument(
         "--upload",
         action="store_true",
-        help="Run run_pipeline_upload.py instead of run_pipeline.py",
+        help="Upload after rendering (make_short.py --upload)",
     )
     parser.add_argument("--optimize-script", action="store_true")
     parser.add_argument("--skip-captions", action="store_true")

@@ -118,6 +118,10 @@ def main() -> int:
     ap.add_argument("--no-voice", action="store_true", help="skip ElevenLabs; estimate timings")
     ap.add_argument("--upload", action="store_true", help="upload after a clean QC")
     ap.add_argument("--privacy", default="private", choices=("private", "unlisted", "public"))
+    ap.add_argument("--category-id", default="22", help="YouTube category (passed to the uploader)")
+    ap.add_argument("--chunk-mb", type=int, default=8, help="upload chunk size (passed to the uploader)")
+    ap.add_argument("--token", type=Path, default=None, help="YouTube token.json (passed to the uploader)")
+    ap.add_argument("--no-publish-json", action="store_true", help="passed to the uploader")
     args = ap.parse_args()
     load_dotenv(ROOT / ".env", override=True)
 
@@ -167,11 +171,15 @@ def main() -> int:
         if report["problems"]:
             print("Not uploading: QC found problems (see qc.json).", file=sys.stderr)
             return 1
-        subprocess.run(
-            [sys.executable, str(ROOT / "scripts" / "upload_youtube_short.py"), str(final),
-             "--from-run", str(run_dir), "--privacy", args.privacy],
-            check=True,
-        )
+        up = [sys.executable, str(ROOT / "scripts" / "upload_youtube_short.py"), str(final),
+              "--from-run", str(run_dir), "--privacy", args.privacy,
+              "--category-id", args.category_id, "--chunk-mb", str(args.chunk_mb)]
+        if args.token:
+            up += ["--token", str(args.token)]
+        if args.no_publish_json:
+            up.append("--no-publish-json")
+        subprocess.run(up, check=True)
+    print(f"PIPELINE_RUN_DIR={run_dir}", flush=True)  # read by run_daily.py / run_queue_pending.py
     return 0
 
 
