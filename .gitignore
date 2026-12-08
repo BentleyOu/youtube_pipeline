@@ -12,3 +12,6 @@ __pycache__/
 renderer/public/runs/
 research/
 .DS_Store
+
+assets/music/*
+!assets/music/README.md

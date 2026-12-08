@@ -31,6 +31,7 @@ load_dotenv(ROOT / ".env", override=True)
 sys.path.insert(0, str(ROOT))
 
 from pipeline_core.topic_ideas_claude import generate_topic_idea_specs  # noqa: E402
+from pipeline_core.performance import performance_notes  # noqa: E402
 from pipeline_core.topic_queue import append_queue_schedule_rows  # noqa: E402
 
 
@@ -261,9 +262,14 @@ def main() -> int:
     avoid_examples = [r["title"] for r in existing_rows[-20:]]
     threshold = max(0.0, min(float(args.concept_similarity_threshold), 1.0))
 
+    extra = args.extra_instructions or ""
+    perf = performance_notes()  # from scripts/fetch_performance.py, if it has been run
+    if perf:
+        extra = f"{extra}\n\n{perf}".strip()
+        print("Using output/performance.json to steer ideas.", flush=True)
     specs = generate_topic_idea_specs(
         count=n,
-        extra_instructions=args.extra_instructions or "",
+        extra_instructions=extra,
         avoid_examples=avoid_examples,
     )
 

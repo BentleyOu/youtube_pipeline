@@ -33,3 +33,10 @@ YouTube stopped paying for templated AI content in July 2026, so every script fo
 | loop | 55-60 s | 1 (the cta scene), leads back into the hook |
 
 `scene_script.arc_problems` rejects a script that breaks this (Claude gets one retry with the problems). After rendering, `make_short.py` QC also fails a video whose hook runs past about 4.5 s or whose payoff lands in the first half, which blocks upload. Each new script is shown the scene-type orders of the last 5 runs and must not repeat one, so videos don't all look alike. No real person is ever animated speaking.
+
+## Free upgrades (2026-12-08)
+
+- **Web research:** without `--research`, `make_short.py` first has Claude research the topic with web search and saves `research.md` (facts with source URLs). The script may only use those facts. Skip with `--no-web-research`.
+- **Music bed:** put royalty-free tracks in `assets/music/` (YouTube Studio > Audio Library, "Attribution not required"). One is mixed under the voice at about -22 dB, rotating per run. Skip with `--no-music`.
+- **Thumbnail:** the hook frame is saved as `thumbnail.jpg`, and the uploader sets it automatically.
+- **Learning what works:** `python scripts/fetch_performance.py` pulls views and likes for every uploaded run into `output/performance.json` (same token as uploads). `generate_topic_ideas.py` then tells Claude which topics did best and worst. It needs at least 4 public videos that are 2 or more days old.

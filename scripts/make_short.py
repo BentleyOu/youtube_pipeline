@@ -7,6 +7,11 @@
   python scripts/make_short.py TOPIC.json --upload --privacy private
   python scripts/make_short.py --from-script output/runs/<id> # re-render an edited run
 
+Without --research, Claude researches the topic with web search first and saves
+research.md (skip with --no-web-research). Music: put royalty-free tracks
+(e.g. from the YouTube Audio Library) in assets/music/; one is mixed under the
+voice at low volume (skip with --no-music). A thumbnail.jpg is taken from the hook.
+
 Each run lives in output/runs/<run_id>/: topic.json, script.json (scene script),
 voiceover.mp3, words.json, props.json, final.mp4, qc.json.
 """
@@ -34,6 +39,8 @@ from pipeline_core.scene_script import (  # noqa: E402
 from pipeline_core.scene_timing import build_render_props, estimate_words, words_from_chars  # noqa: E402
 
 RENDERER = ROOT / "renderer"
+MUSIC_DIR = ROOT / "assets" / "music"
+MUSIC_EXT = {".mp3", ".wav", ".m4a", ".aac", ".ogg", ".flac"}
 MAX_SECONDS = 60.0
 
 
@@ -58,6 +65,41 @@ def normalize_loudness(mp3: Path, target: float = -14.0) -> None:
         check=True,
     )
     tmp.replace(mp3)
+
+
+def pick_music(run_name: str) -> Path | None:
+    """Pick a track from assets/music/, rotating by run so videos don't all share one."""
+    tracks = sorted(p for p in MUSIC_DIR.glob("*") if p.suffix.lower() in MUSIC_EXT) if MUSIC_DIR.is_dir() else []
+    if not tracks:
+        return None
+    return tracks[sum(map(ord, run_name)) % len(tracks)]
+
+
+def mix_music(voice: Path, music: Path, volume_db: float = -22.0) -> None:
+    """Mix *music* under *voice* (looped, ducked by volume, faded out); voice length + 1 s tail."""
+    tmp = voice.with_suffix(".mix.mp3")
+    dur = float(subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(voice)],
+        check=True, capture_output=True, text=True,
+    ).stdout.strip()) + 1.0
+    filt = (
+        f"[1:a]volume={volume_db}dB,afade=t=in:d=0.5,afade=t=out:st={max(0.0, dur - 1.5):.2f}:d=1.5[m];"
+        "[0:a]apad=pad_dur=1[v];[v][m]amix=inputs=2:duration=first:normalize=0[a]"
+    )
+    subprocess.run(
+        [_ffmpeg(), "-v", "error", "-y", "-i", str(voice), "-stream_loop", "-1", "-i", str(music),
+         "-filter_complex", filt, "-map", "[a]", "-t", f"{dur:.2f}", "-ar", "44100", "-b:a", "192k", str(tmp)],
+        check=True,
+    )
+    tmp.replace(voice)
+
+
+def grab_thumbnail(video: Path, out: Path, at: float = 1.2) -> None:
+    """Save the hook frame as the YouTube thumbnail (the uploader picks up thumbnail.jpg)."""
+    subprocess.run(
+        [_ffmpeg(), "-v", "error", "-y", "-ss", f"{at}", "-i", str(video), "-frames:v", "1", "-q:v", "2", str(out)],
+        check=False,
+    )
 
 
 def render(run_dir: Path, props: dict) -> Path:
@@ -149,6 +191,8 @@ def main() -> int:
     ap.add_argument("--research", type=Path, help="research notes (markdown) to ground the script")
     ap.add_argument("--from-script", type=Path, help="existing run dir: reuse its script.json")
     ap.add_argument("--no-voice", action="store_true", help="skip ElevenLabs; estimate timings")
+    ap.add_argument("--no-web-research", action="store_true", help="skip the web-search research step")
+    ap.add_argument("--no-music", action="store_true", help="don't mix a music bed under the voice")
     ap.add_argument("--upload", action="store_true", help="upload after a clean QC")
     ap.add_argument("--privacy", default="private", choices=("private", "unlisted", "public"))
     ap.add_argument("--category-id", default="22", help="YouTube category (passed to the uploader)")
@@ -170,7 +214,16 @@ def main() -> int:
         run_dir = ROOT / "output" / "runs" / f"{stamp}_{_slug(topic.get('title', ''))}"
         run_dir.mkdir(parents=True, exist_ok=True)
         _write(run_dir / "topic.json", topic)
-        research = args.research.read_text() if args.research else None
+        if args.research:
+            research = args.research.read_text()
+        elif args.no_web_research:
+            research = None
+        else:
+            from pipeline_core.web_research import research_topic
+
+            print("→ Researching with Claude web search…", flush=True)
+            research = research_topic(topic)
+            (run_dir / "research.md").write_text(research + "\n", encoding="utf-8")
         print("→ Writing scene script with Claude…", flush=True)
         script = generate_scene_script(topic, research, avoid_sequences=recent_sequences())
         script["full_script"] = full_narration(script)
@@ -188,6 +241,10 @@ def main() -> int:
             narration, run_dir / "voiceover.mp3", voice_id=topic.get("elevenlabs_voice_id")
         )
         words, audio = words_from_chars(chars), "voiceover.mp3"
+        music = None if args.no_music else pick_music(run_dir.name)
+        if music:
+            print(f"→ Mixing music bed: {music.name}", flush=True)
+            mix_music(run_dir / "voiceover.mp3", music)
         normalize_loudness(run_dir / "voiceover.mp3")
     _write(run_dir / "words.json", words)
 
@@ -195,6 +252,7 @@ def main() -> int:
     print("→ Rendering with Remotion…", flush=True)
     final = render(run_dir, props)
 
+    grab_thumbnail(final, run_dir / "thumbnail.jpg")
     report = qc(final, has_audio=audio is not None)
     report["problems"] += arc_timing_problems(script, props["scenes"])
     _write(run_dir / "qc.json", report)
