@@ -9,3 +9,5 @@ stock_library/*.mp4
 .venv/
 __pycache__/
 *.pyc
+renderer/public/runs/
+research/

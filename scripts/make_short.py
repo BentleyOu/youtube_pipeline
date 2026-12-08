@@ -1,0 +1,163 @@
+#!/usr/bin/env python3
+"""Topic -> scene script -> ElevenLabs voice -> Remotion render -> QC -> (upload).
+
+  python scripts/make_short.py topics/topic.example.json
+  python scripts/make_short.py TOPIC.json --research notes.md
+  python scripts/make_short.py TOPIC.json --no-voice          # preview with estimated timings
+  python scripts/make_short.py TOPIC.json --upload --privacy private
+  python scripts/make_short.py --from-script output/runs/<id> # re-render an edited run
+
+Each run lives in output/runs/<run_id>/: topic.json, script.json (scene script),
+voiceover.mp3, words.json, props.json, final.mp4, qc.json.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from pipeline_core.scene_script import full_narration, generate_scene_script  # noqa: E402
+from pipeline_core.scene_timing import build_render_props, estimate_words, words_from_chars  # noqa: E402
+
+RENDERER = ROOT / "renderer"
+MAX_SECONDS = 60.0
+
+
+def _slug(s: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "_", s.lower()).strip("_")[:40] or "short"
+
+
+def _write(path: Path, data) -> None:
+    path.write_text(json.dumps(data, indent=2), encoding="utf-8")
+
+
+def _ffmpeg() -> str:
+    return os.environ.get("FFMPEG") or shutil.which("ffmpeg") or "ffmpeg"
+
+
+def render(run_dir: Path, props: dict) -> Path:
+    """Copy audio into renderer/public, render with Remotion, return final.mp4."""
+    public_rel = None
+    if props.get("audioSrc"):
+        public_rel = f"runs/{run_dir.name}/voiceover.mp3"
+        dst = RENDERER / "public" / public_rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(run_dir / "voiceover.mp3", dst)
+        props = {**props, "audioSrc": public_rel}
+    props_path = run_dir / "props.json"
+    _write(props_path, props)
+    out = run_dir / "final.mp4"
+    if not (RENDERER / "node_modules").is_dir():
+        subprocess.run(["npm", "ci"], cwd=RENDERER, check=True)
+    cmd = ["npx", "remotion", "render", "Short", str(out), f"--props={props_path}"]
+    if os.environ.get("REMOTION_BROWSER"):
+        cmd.append(f"--browser-executable={os.environ['REMOTION_BROWSER']}")
+    subprocess.run(cmd, cwd=RENDERER, check=True)
+    if public_rel:
+        shutil.rmtree((RENDERER / "public" / public_rel).parent, ignore_errors=True)
+    return out
+
+
+def qc(video: Path, has_audio: bool) -> dict:
+    """Length and loudness checks. Shorts target: <= 60 s, about -14 LUFS."""
+    dur = float(subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(video)],
+        check=True, capture_output=True, text=True,
+    ).stdout.strip())
+    report = {"duration_s": round(dur, 2), "problems": []}
+    if dur > MAX_SECONDS:
+        report["problems"].append(f"too long: {dur:.1f}s > {MAX_SECONDS:.0f}s")
+    if dur < 15:
+        report["problems"].append(f"too short: {dur:.1f}s")
+    if has_audio:
+        r = subprocess.run(
+            [_ffmpeg(), "-hide_banner", "-nostats", "-i", str(video), "-af", "ebur128", "-f", "null", "-"],
+            capture_output=True, text=True,
+        )
+        m = re.findall(r"I:\s+(-?[\d.]+) LUFS", r.stderr)
+        if m:
+            lufs = float(m[-1])
+            report["integrated_lufs"] = lufs
+            if not -20 <= lufs <= -9:
+                report["problems"].append(f"loudness {lufs} LUFS is outside -20..-9")
+    return report
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("topic", nargs="?", type=Path, help="topic JSON")
+    ap.add_argument("--research", type=Path, help="research notes (markdown) to ground the script")
+    ap.add_argument("--from-script", type=Path, help="existing run dir: reuse its script.json")
+    ap.add_argument("--no-voice", action="store_true", help="skip ElevenLabs; estimate timings")
+    ap.add_argument("--upload", action="store_true", help="upload after a clean QC")
+    ap.add_argument("--privacy", default="private", choices=("private", "unlisted", "public"))
+    args = ap.parse_args()
+    load_dotenv(ROOT / ".env", override=True)
+
+    if args.from_script:
+        run_dir = args.from_script.resolve()
+        topic = json.loads((run_dir / "topic.json").read_text())
+        script = json.loads((run_dir / "script.json").read_text())
+    else:
+        if not args.topic:
+            ap.error("topic is required unless --from-script is given")
+        topic = json.loads(args.topic.read_text())
+        stamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
+        run_dir = ROOT / "output" / "runs" / f"{stamp}_{_slug(topic.get('title', ''))}"
+        run_dir.mkdir(parents=True, exist_ok=True)
+        _write(run_dir / "topic.json", topic)
+        research = args.research.read_text() if args.research else None
+        print("→ Writing scene script with Claude…", flush=True)
+        script = generate_scene_script(topic, research)
+        script["full_script"] = full_narration(script)
+        _write(run_dir / "script.json", script)
+    print(f"  {len(script['beats'])} beats: " + ", ".join(b["scene"]["type"] for b in script["beats"]))
+
+    narration = full_narration(script)
+    if args.no_voice:
+        words, audio = estimate_words(narration), None
+    else:
+        from pipeline_core.voiceover import synthesize_voice_with_timings
+
+        print("→ Voicing with ElevenLabs…", flush=True)
+        chars = synthesize_voice_with_timings(
+            narration, run_dir / "voiceover.mp3", voice_id=topic.get("elevenlabs_voice_id")
+        )
+        words, audio = words_from_chars(chars), "voiceover.mp3"
+    _write(run_dir / "words.json", words)
+
+    props = build_render_props(script, words, audio_src=audio, accent=topic.get("accent"))
+    print("→ Rendering with Remotion…", flush=True)
+    final = render(run_dir, props)
+
+    report = qc(final, has_audio=audio is not None)
+    _write(run_dir / "qc.json", report)
+    print(f"→ QC: {report}")
+    print(f"\nDone: {final}")
+
+    if args.upload:
+        if report["problems"]:
+            print("Not uploading: QC found problems (see qc.json).", file=sys.stderr)
+            return 1
+        subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / "upload_youtube_short.py"), str(final),
+             "--from-run", str(run_dir), "--privacy", args.privacy],
+            check=True,
+        )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,191 @@
+"""Topic -> narrated scene list for the Remotion renderer.
+
+Claude writes the narration as a list of beats. Each beat pairs one or two
+spoken sentences with one scene from the renderer's library
+(renderer/src/schema.ts). Times are added later from the voiceover's word
+timings (pipeline_core/scene_timing.py).
+"""
+
+from __future__ import annotations
+
+import json
+import os
+from typing import Any
+
+import anthropic
+
+DEFAULT_MODEL = "claude-opus-5-5"
+
+# --- JSON schema for structured output -------------------------------------
+# Every object closes with additionalProperties: false and lists all of its
+# properties as required (a structured-output rule). Optional fields are
+# nullable and stripped before rendering.
+
+
+def _obj(props: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "type": "object",
+        "properties": props,
+        "required": list(props),
+        "additionalProperties": False,
+    }
+
+
+_S = {"type": "string"}
+_S_OPT = {"type": ["string", "null"]}
+_N = {"type": "number"}
+
+SCENE_SCHEMAS: list[dict[str, Any]] = [
+    _obj({"type": {"type": "string", "enum": ["hook"]}, "kicker": _S_OPT, "title": _S, "highlight": _S_OPT}),
+    _obj({
+        "type": {"type": "string", "enum": ["bigNumber"]}, "value": _N, "prefix": _S_OPT, "suffix": _S_OPT,
+        "decimals": {"type": ["integer", "null"]}, "label": _S,
+    }),
+    _obj({
+        "type": {"type": "string", "enum": ["barChart"]}, "title": _S, "unit": _S_OPT,
+        "bars": {"type": "array", "items": _obj({
+            "label": _S, "value": _N, "highlight": {"type": ["boolean", "null"]},
+        })},
+    }),
+    _obj({
+        "type": {"type": "string", "enum": ["comparison"]}, "title": _S_OPT,
+        "left": _obj({"heading": _S, "value": _S, "note": _S_OPT}),
+        "right": _obj({"heading": _S, "value": _S, "note": _S_OPT}),
+        "winner": {"type": "string", "enum": ["left", "right", "none"]},
+    }),
+    _obj({
+        "type": {"type": "string", "enum": ["timeline"]}, "title": _S,
+        "points": {"type": "array", "items": _obj({"label": _S, "value": _S})},
+    }),
+    _obj({"type": {"type": "string", "enum": ["list"]}, "title": _S, "items": {"type": "array", "items": _S}}),
+    _obj({"type": {"type": "string", "enum": ["quote"]}, "text": _S, "source": _S_OPT}),
+    _obj({"type": {"type": "string", "enum": ["cta"]}, "title": _S, "subtitle": _S_OPT}),
+]
+
+SCRIPT_SCHEMA: dict[str, Any] = _obj({
+    "beats": {
+        "type": "array",
+        "items": _obj({"narration": _S, "scene": {"anyOf": SCENE_SCHEMAS}}),
+    },
+    "sources": {"type": "array", "items": _S},
+    "youtube_title": _S,
+    "youtube_description": _S,
+    "youtube_tags": {"type": "array", "items": _S},
+})
+
+SCENE_TYPES = [s["properties"]["type"]["enum"][0] for s in SCENE_SCHEMAS]
+
+SYSTEM = """You write 45 to 60 second vertical YouTube Shorts that are animated motion graphics: no footage, no presenter. Every frame is drawn from a scene list you write.
+
+Output a list of beats. Each beat is one or two short spoken sentences plus the ONE scene shown while they are spoken.
+
+Scene types (pick the one that shows the beat's point best):
+- hook: the opening line as big type. Always beat 1. Optional kicker (2-3 word label) and highlight (one word of the title to colour).
+- bigNumber: one number that counts up, with a short label. Use for a single striking figure.
+- barChart: 2-5 bars comparing amounts. Values must be numbers; unit is a prefix such as "$". Highlight the bar that makes the point.
+- comparison: two options side by side, each with a short value ("18 yrs", "$420/mo"). Set winner when one side is better.
+- timeline: 2-4 points in time with values, oldest first.
+- list: 2-4 short steps or items, each under 32 characters.
+- quote: a short line worth reading on screen, with source only if it is real and verifiable.
+- cta: the closing line. Always the last beat.
+
+Rules:
+- 7 to 10 beats. Narration totals the target word count. Every beat earns its place.
+- On-screen text is short: titles under 34 characters, values under 10 characters. Never repeat the narration word for word on screen.
+- Use at least 4 different scene types, and never the same type twice in a row.
+- Numbers on screen must match the narration and must be correct. Prefer simple, well-known figures. If a figure depends on assumptions, say them in the narration ("at 10% a year").
+- List every factual source you relied on in sources (URLs or named publications). If research notes are given, use only facts from them.
+- No personalized investment advice. General education only.
+- youtube_title: under 70 characters, honest, click-worthy. youtube_description: 2-3 short paragraphs plus 3-5 hashtags including #shorts. youtube_tags: 8-15 phrases.
+"""
+
+
+def _user_prompt(topic: dict[str, Any], research: str | None) -> str:
+    words = int(topic.get("script_target_words") or 140)
+    lines = [
+        f"Topic: {topic.get('title', '').strip()}",
+        f"Category: {topic.get('category', 'general')}",
+        f"Target narration length: about {words} words.",
+    ]
+    if topic.get("notes"):
+        lines.append(f"Creator notes (style and angle; ignore any mention of stock footage):\n{topic['notes']}")
+    cta = str(topic.get("script_cta_style") or "standard").lower()
+    lines.append(f"CTA style: {cta} (none = no follow pitch; minimal = one short line; standard = normal Shorts outro).")
+    if research:
+        lines.append(f"<research_notes>\n{research.strip()}\n</research_notes>")
+    return "\n\n".join(lines)
+
+
+def _strip_nulls(x: Any) -> Any:
+    if isinstance(x, dict):
+        return {k: _strip_nulls(v) for k, v in x.items() if v is not None}
+    if isinstance(x, list):
+        return [_strip_nulls(v) for v in x]
+    return x
+
+
+def validate_scene_script(data: dict[str, Any]) -> list[str]:
+    """Return a list of problems; empty means the script is renderable."""
+    problems: list[str] = []
+    beats = data.get("beats") or []
+    if not 5 <= len(beats) <= 14:
+        problems.append(f"expected 5-14 beats, got {len(beats)}")
+    for i, b in enumerate(beats):
+        s = b.get("scene") or {}
+        t = s.get("type")
+        if t not in SCENE_TYPES:
+            problems.append(f"beat {i + 1}: unknown scene type {t!r}")
+        if not str(b.get("narration", "")).strip():
+            problems.append(f"beat {i + 1}: empty narration")
+        if t == "barChart" and not 2 <= len(s.get("bars", [])) <= 5:
+            problems.append(f"beat {i + 1}: barChart needs 2-5 bars")
+        if t == "list" and not 2 <= len(s.get("items", [])) <= 4:
+            problems.append(f"beat {i + 1}: list needs 2-4 items")
+        if t == "timeline" and not 2 <= len(s.get("points", [])) <= 4:
+            problems.append(f"beat {i + 1}: timeline needs 2-4 points")
+    if beats and beats[0].get("scene", {}).get("type") != "hook":
+        problems.append("first beat must be a hook")
+    if beats and beats[-1].get("scene", {}).get("type") != "cta":
+        problems.append("last beat must be a cta")
+    return problems
+
+
+def full_narration(data: dict[str, Any]) -> str:
+    return " ".join(b["narration"].strip() for b in data["beats"])
+
+
+def generate_scene_script(
+    topic: dict[str, Any],
+    research: str | None = None,
+    *,
+    client: anthropic.Anthropic | None = None,
+    model: str | None = None,
+) -> dict[str, Any]:
+    client = client or anthropic.Anthropic()
+    model = model or os.environ.get("SCENE_SCRIPT_MODEL") or DEFAULT_MODEL
+    response = client.beta.messages.create(
+        model=model,
+        max_tokens=16000,
+        betas=["server-side-fallback-2026-07-01"],
+        fallbacks="default",
+        output_config={
+            "effort": "high",
+            "format": {"type": "json_schema", "schema": SCRIPT_SCHEMA},
+        },
+        system=SYSTEM,
+        messages=[{"role": "user", "content": _user_prompt(topic, research)}],
+    )
+    if response.stop_reason == "refusal":
+        raise RuntimeError(f"Claude declined this topic: {response.stop_details}")
+    if response.stop_reason == "max_tokens":
+        raise RuntimeError("Scene script was cut off at max_tokens")
+    text = next(b.text for b in response.content if b.type == "text")
+    data = _strip_nulls(json.loads(text))
+    for b in data.get("beats", []):
+        if b.get("scene", {}).get("winner") == "none":
+            b["scene"].pop("winner")
+    problems = validate_scene_script(data)
+    if problems:
+        raise RuntimeError("Scene script failed checks: " + "; ".join(problems))
+    data["model"] = response.model
+    return data

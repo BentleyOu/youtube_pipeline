@@ -1,5 +1,5 @@
 # Core pipeline (step 1): script → TTS → stock video → captions
-anthropic>=0.40.0
+anthropic>=2.18.0
 python-dotenv>=1.0.0
 requests>=2.31.0
 feedparser>=6.0.11
