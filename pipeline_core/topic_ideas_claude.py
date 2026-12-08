@@ -80,7 +80,7 @@ def generate_topic_idea_specs(
     if not api_key:
         raise RuntimeError("ANTHROPIC_API_KEY is not set (see .env.example)")
 
-    model = model or os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-4-20250514")
+    model = model or os.environ.get("ANTHROPIC_MODEL", "claude-opus-5-5")
     n = max(1, min(int(count), 30))
     user_lines = [
         f"Generate exactly {n} distinct entries in the topics array.",

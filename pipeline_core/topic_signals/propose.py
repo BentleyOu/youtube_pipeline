@@ -48,8 +48,6 @@ def _base_topic(cfg: dict[str, Any]) -> dict[str, Any]:
         "title": "",
         "category": "finance",
         "youtube_channel_label": "Finance pipeline",
-        "video_source": "pexels",
-        "stock_library_auto": True,
         "youtube_token_file": "",
         "elevenlabs_voice_id": "",
         "notes": "",
