@@ -14,6 +14,7 @@ from typing import Any
 
 import anthropic
 
+from pipeline_core.lottie_library import lottie_animations, lottie_names
 from pipeline_core.svg_safe import SvgError, svg_to_layers
 
 DEFAULT_MODEL = "claude-opus-5-5"
@@ -60,9 +61,9 @@ _VERSUS_SIDE = {
     "type": "object",
     "properties": {
         "name": _S, "icon": {"type": "string", "enum": ICONS}, "color": _S_OPT, "text": _S_OPT,
-        "points": {"type": "array", "items": _S},
+        "lottie": _S_OPT, "points": {"type": "array", "items": _S},
     },
-    "required": ["name", "icon", "color", "text", "points"],
+    "required": ["name", "icon", "color", "text", "lottie", "points"],
     "additionalProperties": False,
 }
 
@@ -97,7 +98,7 @@ SCENE_SCHEMAS: list[dict[str, Any]] = [
         "pose": {"type": ["string", "null"], "enum": [*POSES, None]},
         "props": {"type": "array", "items": _obj({
             "icon": {"type": "string", "enum": ICONS}, "label": _S_OPT, "value": _S_OPT,
-            "color": _S_OPT, "text": _S_OPT,
+            "color": _S_OPT, "text": _S_OPT, "lottie": _S_OPT,
         })},
         "flow": {"type": ["boolean", "null"]},
         "hostSide": {"type": ["string", "null"], "enum": ["left", "right", None]},
@@ -193,8 +194,22 @@ ILLUSTRATED STYLE (this overrides "no presenter" above). This video is a cartoon
 Show ideas as things: a credit card for a card, a capitol for government, a chip or robot for AI, a newspaper for a news event, a person for an individual. Never draw or name a real person's likeness; refer to people by role in labels when possible."""
 
 
+def _lottie_addendum() -> str:
+    anims = lottie_animations()
+    if not anims:
+        return ""
+    rows = "\n".join(f"  - {a['name']}: {a['description']}" for a in anims)
+    return (
+        "\n\nAnimated props: an explainer prop or a versus side may also set lottie to one of these looping "
+        "cartoon animations, which then plays instead of its icon (still set an icon as the fallback). "
+        "Use them where motion helps the point, at most two per video:\n" + rows
+    )
+
+
 def system_prompt(style: str | None) -> str:
-    return SYSTEM + (ILLUSTRATED_ADDENDUM if style == "illustrated" else "")
+    if style != "illustrated":
+        return SYSTEM
+    return SYSTEM + ILLUSTRATED_ADDENDUM + _lottie_addendum()
 
 
 def _user_prompt(
@@ -308,6 +323,11 @@ def validate_scene_script(data: dict[str, Any], style: str | None = None) -> lis
             problems.append(f"beat {i + 1}: timeline needs 2-4 points")
         if t in ILLUSTRATED_TYPES and style != "illustrated":
             problems.append(f"beat {i + 1}: {t} is only available in the illustrated style")
+        if t in {"explainer", "versus"}:
+            items = s.get("props", []) if t == "explainer" else [s.get("left") or {}, s.get("right") or {}]
+            for it in items:
+                if it.get("lottie") and it["lottie"] not in lottie_names():
+                    problems.append(f"beat {i + 1}: unknown lottie {it['lottie']!r}")
         if t == "explainer" and not 1 <= len(s.get("props", [])) <= 3:
             problems.append(f"beat {i + 1}: explainer needs 1-3 props")
         if t == "versus":

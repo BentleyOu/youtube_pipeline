@@ -5,6 +5,7 @@ import { SceneFrame, Title, useEnter } from "../anim";
 import { colorOf, palette, useTheme } from "../theme";
 import { Host } from "../illustrated/Host";
 import { Icon } from "../illustrated/Icons";
+import { LottieProp } from "../illustrated/LottieProp";
 
 // The host stands beside 1-3 illustrated props that pop in one at a time over
 // the first part of the beat, so each lands roughly as the narration names it.
@@ -61,7 +62,8 @@ const PropCard: React.FC<{ item: PropItem; delay: number; count: number; accent:
       padding: solo ? "28px 24px 34px" : "18px 22px",
       display: "flex", flexDirection: solo ? "column" : "row", alignItems: "center", gap: solo ? 10 : 18,
     }}>
-      <Icon name={item.icon} color={color} text={item.text} size={iconSize} />
+      {item.lottie ? <LottieProp name={item.lottie} size={iconSize} />
+        : <Icon name={item.icon} color={color} text={item.text} size={iconSize} />}
       <div style={{ display: "flex", flexDirection: "column", textAlign: solo ? "center" : "left", minWidth: 0 }}>
         {item.value ? (
           <div style={{ fontSize: solo ? 96 : count === 2 ? 66 : 54, fontWeight: 900, color: accent, lineHeight: 1 }}>

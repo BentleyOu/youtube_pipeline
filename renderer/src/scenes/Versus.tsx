@@ -4,6 +4,7 @@ import { VersusScene, VersusSide } from "../schema";
 import { SceneFrame, Title, useEnter } from "../anim";
 import { colorOf, palette, useTheme } from "../theme";
 import { Icon } from "../illustrated/Icons";
+import { LottieProp } from "../illustrated/LottieProp";
 
 // Two illustrated items face off; their points tick in one by one, then the
 // winner (if any) gets a crown.
@@ -42,8 +43,12 @@ const Column: React.FC<{
     <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", alignItems: "center",
       opacity: Math.min(1, p * 2), transform: `translateY(${(1 - p) * 120}px)` }}>
       <div style={{ position: "relative", height: 270, display: "flex", alignItems: "center" }}>
-        <Icon name={side.icon} color={side.color ? colorOf(side.color, side.color) : undefined} text={side.text}
-          size={300} style={{ transform: `rotate(${tilt + Math.sin(frame / 20) * 2}deg) translateY(${float}px)` }} />
+        {side.lottie ? (
+          <LottieProp name={side.lottie} size={270} style={{ transform: `translateY(${float}px)` }} />
+        ) : (
+          <Icon name={side.icon} color={side.color ? colorOf(side.color, side.color) : undefined} text={side.text}
+            size={300} style={{ transform: `rotate(${tilt + Math.sin(frame / 20) * 2}deg) translateY(${float}px)` }} />
+        )}
         {win ? (
           <svg viewBox="0 0 120 80" width={150} height={100} style={{ position: "absolute", left: "50%", top: -28,
             transform: `translateX(-50%) scale(${crown}) rotate(${(1 - crown) * -30}deg)` }}>

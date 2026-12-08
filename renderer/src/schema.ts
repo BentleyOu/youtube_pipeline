@@ -79,6 +79,7 @@ export type PropItem = {
   value?: string; // optional big value, e.g. "$795"
   color?: string; // palette name ("coral", "navy", ...) or CSS colour
   text?: string; // text printed on the prop itself (card name, headline)
+  lottie?: string; // name in public/lottie/manifest.json; plays instead of the icon
 };
 
 export type ExplainerScene = Base & {
@@ -95,6 +96,7 @@ export type VersusSide = {
   icon: IconName;
   color?: string;
   text?: string; // printed on the prop, e.g. card name
+  lottie?: string; // animated prop from public/lottie, instead of the icon
   points: string[]; // 1-3 short perks or facts
 };
 

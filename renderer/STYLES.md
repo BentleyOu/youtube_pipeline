@@ -21,6 +21,17 @@ Set `"style"` in the topic JSON (or in the render props) to pick the look of the
 - **illustration**: a one-off picture Claude draws as SVG for this topic (the key visual), revealed layer by layer.
   Every illustrated video must have one. `pipeline_core/svg_safe.py` strips everything except plain shapes and text.
 
+## Lottie animated props
+
+`@remotion/lottie` plays looping Lottie animations as props: set `"lottie": "<name>"` on an explainer prop or a
+versus side (the icon stays as the fallback). The library lives in `public/lottie/` and is listed in
+`manifest.json`; the script writer offers whatever is listed there.
+
+Add one: download the "Lottie JSON" from LottieFiles (free animations use the Lottie Simple License, which allows
+commercial use), then run
+`python renderer/scripts/add_lottie.py file.json --name coins-rain --description "..." --source <url> --license "Lottie Simple License"`.
+Starter: `coin-bounce` (own work).
+
 ## Original-content rules (YouTube, July 2026)
 
 YouTube doesn't monetize templated, mass-produced AI videos and reviews the whole channel. So:

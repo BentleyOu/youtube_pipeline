@@ -64,7 +64,7 @@ ARC_BEATS = [
                 "points": ["8x via Chase Travel", "$300 travel credit"]}}),
     ("mechanism", "At restaurants, Reserve earns three points per dollar. Platinum earns just one.",
      {"type": "explainer", "pose": "point", "props": [
-         {"icon": "food", "color": "navy", "value": "3x", "label": "Reserve on dining"},
+         {"icon": "food", "color": "navy", "lottie": "coin-bounce", "value": "3x", "label": "Reserve on dining"},
          {"icon": "food", "color": "silver", "value": "1x", "label": "Platinum on dining"}]}),
     ("payoff", "So, fly a lot and love lounges? Platinum. Eat out and want simple credits? Reserve.",
      {"type": "versus", "title": "Pick yours",

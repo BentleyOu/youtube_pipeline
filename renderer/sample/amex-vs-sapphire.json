@@ -639,6 +639,7 @@
     {
      "icon": "food",
      "color": "navy",
+     "lottie": "coin-bounce",
      "value": "3x",
      "label": "Reserve on dining"
     },
