@@ -47,6 +47,17 @@ def _ffmpeg() -> str:
     return os.environ.get("FFMPEG") or shutil.which("ffmpeg") or "ffmpeg"
 
 
+def normalize_loudness(mp3: Path, target: float = -14.0) -> None:
+    """Bring the voiceover to the Shorts loudness target (about -14 LUFS)."""
+    tmp = mp3.with_suffix(".norm.mp3")
+    subprocess.run(
+        [_ffmpeg(), "-v", "error", "-y", "-i", str(mp3), "-af", f"loudnorm=I={target}:TP=-1.5:LRA=11",
+         "-ar", "44100", "-b:a", "192k", str(tmp)],
+        check=True,
+    )
+    tmp.replace(mp3)
+
+
 def render(run_dir: Path, props: dict) -> Path:
     """Copy audio into renderer/public, render with Remotion, return final.mp4."""
     public_rel = None
@@ -62,8 +73,12 @@ def render(run_dir: Path, props: dict) -> Path:
     if not (RENDERER / "node_modules").is_dir():
         subprocess.run(["npm", "ci"], cwd=RENDERER, check=True)
     cmd = ["npx", "remotion", "render", "Short", str(out), f"--props={props_path}"]
-    if os.environ.get("REMOTION_BROWSER"):
-        cmd.append(f"--browser-executable={os.environ['REMOTION_BROWSER']}")
+    browser = os.environ.get("REMOTION_BROWSER")
+    mac_chrome = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+    if not browser and sys.platform == "darwin" and Path(mac_chrome).exists():
+        browser = mac_chrome  # Remotion's bundled Chrome crashes on some Macs (icudtl.dat)
+    if browser:
+        cmd.append(f"--browser-executable={browser}")
     subprocess.run(cmd, cwd=RENDERER, check=True)
     if public_rel:
         shutil.rmtree((RENDERER / "public" / public_rel).parent, ignore_errors=True)
@@ -136,6 +151,7 @@ def main() -> int:
             narration, run_dir / "voiceover.mp3", voice_id=topic.get("elevenlabs_voice_id")
         )
         words, audio = words_from_chars(chars), "voiceover.mp3"
+        normalize_loudness(run_dir / "voiceover.mp3")
     _write(run_dir / "words.json", words)
 
     props = build_render_props(script, words, audio_src=audio, accent=topic.get("accent"))

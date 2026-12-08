@@ -100,7 +100,7 @@ Scene types (pick the one that shows the beat's point best):
 - timeline: 2-4 points in time with values, oldest first.
 - list: 2-4 short steps or items, each under 32 characters.
 - quote: a short line worth reading on screen, with source only if it is real and verifiable.
-- cta: the closing line. Always the last beat.
+- cta: the closing line. Always the last beat. The renderer adds a "Follow for more" button unless title or subtitle already asks for a follow, so don't repeat it.
 
 Rules:
 - 7 to 10 beats. Narration totals the target word count. Every beat earns its place.
