@@ -1,0 +1,14 @@
+{
+  "title": "Did You Know Claude Can Reverse-Engineer a Competitor's Entire Business Model From a Job Posting?",
+  "category": "finance",
+  "youtube_channel_label": "Finance pipeline",
+  "video_source": "pexels",
+  "stock_library_auto": true,
+  "youtube_token_file": "",
+  "elevenlabs_voice_id": "",
+  "notes": "Most entrepreneurs overlook job listings as a goldmine of competitive intelligence \u2014 but Claude can extract strategic insights from them in seconds. By pasting a competitor's recent job postings into Claude and asking it to infer the company's growth priorities, tech stack, and expansion plans, you can build a surprisingly detailed picture of where they're headed. For example, if a competitor posts three roles in 'international partnerships' and two in 'enterprise sales,' Claude can help you map out that they're likely pivoting upmarket and entering new geographies \u2014 before any press release confirms it. The workflow is simple: collect five to ten job postings from one competitor, paste them into Claude, and prompt it to identify strategic patterns, infer resource allocation, and flag any capability gaps you could exploit. This is the kind of competitive analysis that used to cost thousands in consulting fees. Use this as general market awareness to sharpen your positioning \u2014 not as a basis for any financial decisions.",
+  "script_target_words": 90,
+  "script_cta_style": "standard",
+  "script_hook_style": "question",
+  "script_optimize": false
+}
