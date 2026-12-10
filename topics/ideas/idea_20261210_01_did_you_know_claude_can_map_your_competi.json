@@ -1,0 +1,14 @@
+{
+  "title": "Did You Know Claude Can Map Your Competitor's Entire Pricing Strategy in Minutes?",
+  "category": "finance",
+  "youtube_channel_label": "Finance pipeline",
+  "video_source": "pexels",
+  "stock_library_auto": true,
+  "youtube_token_file": "",
+  "elevenlabs_voice_id": "",
+  "notes": "Most small business owners spend hours manually browsing competitor websites to piece together pricing intelligence \u2014 but Claude can compress that research dramatically. By feeding Claude a competitor's publicly available pricing page, feature list, and customer review excerpts, you can prompt it to build a structured competitive pricing matrix that highlights gaps and positioning opportunities. For example, a freelance SaaS consultant pasted three competitors' landing pages into Claude and asked it to identify which customer segments were underserved by current price tiers \u2014 Claude returned a tiered breakdown with a suggested 'gap' price point that none of the three competitors were targeting. The workflow involves copying public web text directly into the chat, then prompting Claude to compare value-per-dollar across tiers and flag where your offer could differentiate. This is general market education, not financial advice \u2014 but as a business design tool, it turns scattered public data into a decision-ready competitive map.",
+  "script_target_words": 90,
+  "script_cta_style": "standard",
+  "script_hook_style": "question",
+  "script_optimize": false
+}
