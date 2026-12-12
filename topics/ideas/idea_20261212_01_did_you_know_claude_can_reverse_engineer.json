@@ -1,0 +1,14 @@
+{
+  "title": "Did You Know Claude Can Reverse-Engineer a Competitor's Business Model in Minutes?",
+  "category": "finance",
+  "youtube_channel_label": "Finance pipeline",
+  "video_source": "pexels",
+  "stock_library_auto": true,
+  "youtube_token_file": "",
+  "elevenlabs_voice_id": "",
+  "notes": "Most entrepreneurs spend weeks trying to figure out why a competitor is winning \u2014 Claude can compress that into a single session. By feeding Claude a competitor's public pricing page, job listings, and customer reviews, you can prompt it to infer their cost structure, target customer segment, and likely profit margins. For example, ask Claude: 'Based on these data points, what does this company's unit economics probably look like and where is their margin concentrated?' The output gives you a structured competitive map you can use to find gaps in the market they're not serving. This isn't guesswork \u2014 it's systematic pattern recognition applied to publicly available signals. The result is a competitive analysis that used to require a consultant and now takes a lunch break.",
+  "script_target_words": 90,
+  "script_cta_style": "standard",
+  "script_hook_style": "question",
+  "script_optimize": false
+}
