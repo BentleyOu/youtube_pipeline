@@ -314,6 +314,11 @@
       "date": "2026-12-12",
       "topic": "topics/ideas/idea_20261212_01_did_you_know_claude_can_reverse_engineer.json",
       "label": "auto idea Did You Know Claude Can Reverse-Engineer a Competitor's Busi"
+    },
+    {
+      "date": "2026-12-15",
+      "topic": "topics/ideas/idea_20261215_01_did_you_know_claude_can_stress_test_a_bu.json",
+      "label": "auto idea Did You Know Claude Can Stress-Test a Business Idea Before Y"
     }
   ]
 }

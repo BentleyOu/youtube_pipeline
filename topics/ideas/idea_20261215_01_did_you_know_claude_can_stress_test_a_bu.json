@@ -1,0 +1,14 @@
+{
+  "title": "Did You Know Claude Can Stress-Test a Business Idea Before You Spend a Dollar?",
+  "category": "finance",
+  "youtube_channel_label": "Finance pipeline",
+  "video_source": "pexels",
+  "stock_library_auto": true,
+  "youtube_token_file": "",
+  "elevenlabs_voice_id": "",
+  "notes": "Open with the hook: most people ask AI for business ideas, but few ask it to try to kill their idea. Tool: Claude. Workflow: paste a one-paragraph business concept and prompt Claude to act as a skeptical investor running a 'pre-mortem.' Ask it to list the top 10 reasons the business could fail in year one, rank them by likelihood and impact, and suggest the cheapest test for each risk. Concrete example: a idea for a local meal-prep subscription gets flagged for delivery costs, customer churn, and food-safety licensing, along with a low-cost test such as pre-selling 20 boxes to neighbors. Close by explaining that this turns AI from a cheerleader into a risk-spotting tool that saves time and money. General education only, not financial advice.",
+  "script_target_words": 90,
+  "script_cta_style": "standard",
+  "script_hook_style": "question",
+  "script_optimize": false
+}
