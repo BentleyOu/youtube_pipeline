@@ -319,6 +319,11 @@
       "date": "2026-12-15",
       "topic": "topics/ideas/idea_20261215_01_did_you_know_claude_can_stress_test_a_bu.json",
       "label": "auto idea Did You Know Claude Can Stress-Test a Business Idea Before Y"
+    },
+    {
+      "date": "2026-12-16",
+      "topic": "topics/ideas/idea_20261216_01_did_you_know_gemini_can_turn_a_messy_ann.json",
+      "label": "auto idea Did You Know Gemini Can Turn a Messy Annual Report Into a Ri"
     }
   ]
 }

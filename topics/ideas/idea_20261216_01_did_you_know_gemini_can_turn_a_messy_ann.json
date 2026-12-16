@@ -1,0 +1,14 @@
+{
+  "title": "Did You Know Gemini Can Turn a Messy Annual Report Into a Risk Checklist in Minutes?",
+  "category": "finance",
+  "youtube_channel_label": "Finance pipeline",
+  "video_source": "pexels",
+  "stock_library_auto": true,
+  "youtube_token_file": "",
+  "elevenlabs_voice_id": "",
+  "notes": "Angle: Most people skip 10-K filings because they're long and dense, but AI can do the first-pass reading for you. Tool: Gemini. Workflow: Upload or paste the 'Risk Factors' and 'Management Discussion' sections of a public company's annual report (from the SEC's EDGAR database) and prompt: 'Summarize the top 7 risks in plain English, rank them by how much they could affect revenue, and list which ones are new compared to boilerplate language.' Follow up by asking Gemini to generate 5 questions an investor should research further. Example result: a 100-page filing becomes a one-page risk map that shows customer concentration, debt maturity, or supply chain dependence you'd otherwise miss. Close by noting that AI can misread details, so verify against the original filing, and this is a research education tool, not investment advice.",
+  "script_target_words": 90,
+  "script_cta_style": "standard",
+  "script_hook_style": "question",
+  "script_optimize": false
+}
