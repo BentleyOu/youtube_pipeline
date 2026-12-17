@@ -1,0 +1,14 @@
+{
+  "title": "Did You Know Gemini Can Turn a Messy Earnings Report Into a Bull vs. Bear Case in Minutes?",
+  "category": "finance",
+  "youtube_channel_label": "Finance pipeline",
+  "video_source": "pexels",
+  "stock_library_auto": true,
+  "youtube_token_file": "",
+  "elevenlabs_voice_id": "",
+  "notes": "Hook: most people never read a 10-K or earnings transcript because they're long and dense, but AI can digest them quickly. Tool: Gemini (or Claude for long documents). Workflow: paste or upload a public company's latest earnings call transcript or annual report, then prompt: 'Summarize the business model, list the top 5 risks management disclosed, then write a bull case and a bear case with the specific passages that support each.' Follow up with: 'What questions would a skeptical analyst ask that management dodged?' Example result: a 40-page filing becomes a one-page two-sided brief that points you to the exact sections worth reading yourself. Close by stressing this is a research and education shortcut, not a buy or sell recommendation, and that you should always verify claims against the original source document.",
+  "script_target_words": 90,
+  "script_cta_style": "standard",
+  "script_hook_style": "question",
+  "script_optimize": false
+}
